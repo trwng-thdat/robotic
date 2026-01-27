@@ -10,7 +10,10 @@
   },
   "scripts": {
     "dev:client": "pnpm --filter client dev",
+    "dev:server": "pnpm --filter server dev",
     "build:client": "pnpm --filter client build",
-    "start:client": "pnpm --filter client start"
+    "build:server": "pnpm --filter server build",
+    "start:client": "pnpm --filter client start",
+    "start:server": "pnpm --filter server start:prod"
   }
 }
