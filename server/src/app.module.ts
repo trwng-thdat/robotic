@@ -2,11 +2,12 @@ import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthenticationModule } from './authentication/authentication.module';
+import { EventsModule } from './events/events.module';
 import { PrismaService } from './prisma.service';
 import { AuthMiddleware } from './common/middleware/auth.middleware';
 
 @Module({
-  imports: [AuthenticationModule],
+  imports: [AuthenticationModule, EventsModule],
   controllers: [AppController],
   providers: [AppService, PrismaService],
   exports: [PrismaService],
