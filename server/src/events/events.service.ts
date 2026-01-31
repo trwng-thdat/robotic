@@ -13,4 +13,15 @@ export class EventsService {
   async findAll() {
     return this.prisma.events.findMany();
   }
+  async update(id: string, data: Prisma.eventsUpdateInput) {
+    return this.prisma.events.update({
+      where: { id: id },
+      data: data,
+    });
+  }
+  async delete(id: string) {
+    return this.prisma.events.delete({
+      where: { id: id },
+    });
+  }
 }

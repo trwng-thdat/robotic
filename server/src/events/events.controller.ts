@@ -1,4 +1,13 @@
-import { Controller, Post, Body, Get, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  Get,
+  UseGuards,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { EventsService } from './events.service';
 import { Prisma } from '@prisma/client';
 import { AuthGuard } from 'src/common/guards/auth.guard';
@@ -13,5 +22,18 @@ export class EventsController {
   @Get()
   async findAll() {
     return this.eventsService.findAll();
+  }
+  @Patch(':id')
+  @UseGuards(AuthGuard)
+  async update(
+    @Param('id') id: string,
+    @Body() updateEventDto: Prisma.eventsUpdateInput,
+  ) {
+    return this.eventsService.update(id, updateEventDto);
+  }
+  @Delete(':id')
+  @UseGuards(AuthGuard)
+  async delete(@Param('id') id: string) {
+    return this.eventsService.delete(id);
   }
 }
