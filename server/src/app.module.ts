@@ -3,11 +3,12 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthenticationModule } from './authentication/authentication.module';
 import { EventsModule } from './events/events.module';
+import { TeamsModule } from './teams/teams.module';
 import { PrismaService } from './prisma.service';
 import { AuthMiddleware } from './common/middleware/auth.middleware';
 
 @Module({
-  imports: [AuthenticationModule, EventsModule],
+  imports: [AuthenticationModule, EventsModule, TeamsModule],
   controllers: [AppController],
   providers: [AppService, PrismaService],
   exports: [PrismaService],
