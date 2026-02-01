@@ -1,6 +1,6 @@
 import { Controller, Post, Body, Get } from '@nestjs/common';
 import { LoginReturnDto, RegisterDto } from './Dtos/auth.dto';
-import { Admin } from '@prisma/client';
+import { admin_users } from '@prisma/client';
 import { AuthenticationService } from './authentication.service';
 
 @Controller('authentication')
@@ -8,7 +8,7 @@ export class AuthenticationController {
   constructor(private authService: AuthenticationService) {}
 
   @Post('register')
-  register(@Body() body: RegisterDto): Promise<Admin> {
+  register(@Body() body: RegisterDto): Promise<admin_users> {
     return this.authService.register(body);
   }
 

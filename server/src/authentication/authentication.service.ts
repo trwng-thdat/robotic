@@ -2,7 +2,7 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma.service';
 import { LoginReturnDto, RegisterDto } from './Dtos/auth.dto';
 import { JwtService } from '@nestjs/jwt';
-import { Admin } from '@prisma/client';
+import { admin_users } from '@prisma/client';
 import { hash, compare } from 'bcrypt';
 
 @Injectable()
@@ -12,8 +12,8 @@ export class AuthenticationService {
     private jwtService: JwtService,
   ) {}
 
-  register = async (data: RegisterDto): Promise<Admin> => {
-    const admin = await this.prismaService.admin.findUnique({
+  register = async (data: RegisterDto): Promise<admin_users> => {
+    const admin = await this.prismaService.admin_users.findUnique({
       where: { email: data.email },
     });
 
@@ -26,10 +26,10 @@ export class AuthenticationService {
 
     const hashedPassword = await hash(data.password, 10);
 
-    const res = await this.prismaService.admin.create({
+    const res = await this.prismaService.admin_users.create({
       data: {
         email: data.email,
-        password: hashedPassword,
+        password_hash: hashedPassword,
       },
     });
 
@@ -37,7 +37,7 @@ export class AuthenticationService {
   };
 
   login = async (data: RegisterDto): Promise<LoginReturnDto> => {
-    const admin = await this.prismaService.admin.findUnique({
+    const admin = await this.prismaService.admin_users.findUnique({
       where: { email: data.email },
     });
 
@@ -48,7 +48,7 @@ export class AuthenticationService {
       );
     }
 
-    const isPasswordValid = await compare(data.password, admin.password);
+    const isPasswordValid = await compare(data.password, admin.password_hash);
 
     if (!isPasswordValid) {
       throw new HttpException(
