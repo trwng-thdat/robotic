@@ -1,12 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
-import { Prisma } from '@prisma/client';
 
 @Injectable()
 export class ParticipantsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(data: Prisma.participantsCreateInput) {
+  async create(data: any) {
     return this.prisma.participants.create({
       data,
     });
@@ -32,15 +31,13 @@ export class ParticipantsService {
     });
 
     if (!participant) {
-      throw new NotFoundException(
-        `Không tìm thấy người tham gia với ID: ${id}`,
-      );
+      throw new NotFoundException(`Participant with ID: ${id} not found`);
     }
 
     return participant;
   }
 
-  async update(id: string, data: Prisma.participantsUpdateInput) {
+  async update(id: string, data: any) {
     await this.findOne(id);
     return this.prisma.participants.update({
       where: { id },

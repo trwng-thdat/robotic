@@ -9,28 +9,34 @@ import {
   Delete,
 } from '@nestjs/common';
 import { EventsService } from './events.service';
-import { Prisma } from '@prisma/client';
 import { AuthGuard } from 'src/common/guards/auth.guard';
+import { CreateEventDto } from './Dtos/create-event.dto';
+import { UpdateEventDto } from './Dtos/update-event.dto';
+
 @Controller('events')
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
+
   @Post()
   @UseGuards(AuthGuard)
-  async create(@Body() createEventDto: Prisma.eventsCreateInput) {
+  async create(@Body() createEventDto: CreateEventDto) {
     return this.eventsService.create(createEventDto);
   }
+
   @Get()
   async findAll() {
     return this.eventsService.findAll();
   }
+
   @Patch(':id')
   @UseGuards(AuthGuard)
   async update(
     @Param('id') id: string,
-    @Body() updateEventDto: Prisma.eventsUpdateInput,
+    @Body() updateEventDto: UpdateEventDto,
   ) {
     return this.eventsService.update(id, updateEventDto);
   }
+
   @Delete(':id')
   @UseGuards(AuthGuard)
   async delete(@Param('id') id: string) {

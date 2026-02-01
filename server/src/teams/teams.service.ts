@@ -1,12 +1,11 @@
-import { Injectable, NotFoundException } from '@nestjs/common'; // 1. Nhớ import NotFoundException
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
-import { Prisma } from '@prisma/client';
 
 @Injectable()
 export class TeamsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(data: Prisma.teamsCreateInput) {
+  async create(data: { name: string; description?: string; event_id: string }) {
     return this.prisma.teams.create({
       data,
     });
@@ -30,13 +29,13 @@ export class TeamsService {
     });
 
     if (!team) {
-      throw new NotFoundException(`Không tìm thấy Team có ID: ${id}`);
+      throw new NotFoundException(`Team with ID: ${id} not found`);
     }
 
     return team;
   }
 
-  async update(id: string, data: Prisma.teamsUpdateInput) {
+  async update(id: string, data: { name?: string; description?: string }) {
     await this.findOne(id);
 
     return this.prisma.teams.update({

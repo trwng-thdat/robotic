@@ -12,17 +12,17 @@ export const SETTING_KEYS = {
 
 export const SETTING_DESCRIPTIONS = {
   [SETTING_KEYS.CONTEST_REGISTRATION_OPEN]:
-    'Cho phép các đội mới đăng ký tham gia cuộc thi',
+    'Allow new teams to register for the competition',
   [SETTING_KEYS.CONTEST_AUTO_APPROVE]:
-    'Tự động duyệt các đơn đăng ký mà không cần kiểm duyệt',
+    'Automatically approve registrations without manual review',
   [SETTING_KEYS.CONTEST_MAINTENANCE_MODE]:
-    'Bật chế độ bảo trì để hạn chế truy cập trang web',
+    'Enable maintenance mode to restrict website access',
   [SETTING_KEYS.NOTIFICATION_EMAIL_ENABLED]:
-    'Gửi email thông báo cho các đội khi có cập nhật',
+    'Send email notifications to teams when there are updates',
   [SETTING_KEYS.CONTEST_INFO]:
-    'Thông tin cơ bản về cuộc thi (tên, năm, deadline, ngày thi)',
+    'Basic information about the competition (name, year, deadline, competition date)',
   [SETTING_KEYS.ADMIN_CONTACT]:
-    'Thông tin liên hệ quản trị viên (email, phone)',
+    'Administrator contact information (email, phone)',
 };
 
 export const SETTING_DEFAULTS = {

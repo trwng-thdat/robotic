@@ -10,8 +10,9 @@ import {
   Query,
 } from '@nestjs/common';
 import { ParticipantsService } from './participants.service';
-import { Prisma } from '@prisma/client';
 import { AuthGuard } from 'src/common/guards/auth.guard';
+import { CreateParticipantDto } from './Dtos/create-participant.dto';
+import { UpdateParticipantDto } from './Dtos/update-participant.dto';
 
 @Controller('participants')
 export class ParticipantsController {
@@ -19,7 +20,7 @@ export class ParticipantsController {
 
   @Post()
   @UseGuards(AuthGuard)
-  async create(@Body() createParticipantDto: Prisma.participantsCreateInput) {
+  async create(@Body() createParticipantDto: CreateParticipantDto) {
     return this.participantsService.create(createParticipantDto);
   }
 
@@ -37,7 +38,7 @@ export class ParticipantsController {
   @UseGuards(AuthGuard)
   async update(
     @Param('id') id: string,
-    @Body() updateParticipantDto: Prisma.participantsUpdateInput,
+    @Body() updateParticipantDto: UpdateParticipantDto,
   ) {
     return this.participantsService.update(id, updateParticipantDto);
   }
