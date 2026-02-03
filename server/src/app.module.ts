@@ -7,11 +7,13 @@ import { TeamsModule } from './teams/teams.module';
 import { ParticipantsModule } from './participants/participants.module';
 import { SettingsModule } from './settings/settings.module';
 import { PrismaService } from './prisma.service';
+import { PrismaModule } from './prisma.module';
 import { AuthMiddleware } from './common/middleware/auth.middleware';
 
 @Module({
   imports: [
     AuthenticationModule,
+    PrismaModule,
     EventsModule,
     TeamsModule,
     ParticipantsModule,

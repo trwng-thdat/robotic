@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import { PrismaService } from 'src/prisma.service';
+import { PrismaService } from '../prisma.service';
 import { LoginReturnDto, RegisterDto } from './Dtos/auth.dto';
 import { JwtService } from '@nestjs/jwt';
 import { admin_users } from '@prisma/client';

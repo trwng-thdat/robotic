@@ -9,7 +9,7 @@ import {
   Delete,
 } from '@nestjs/common';
 import { EventsService } from './events.service';
-import { AuthGuard } from 'src/common/guards/auth.guard';
+import { AuthGuard } from '../common/guards/auth.guard';
 import { CreateEventDto } from './Dtos/create-event.dto';
 import { UpdateEventDto } from './Dtos/update-event.dto';
 

@@ -10,7 +10,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { ParticipantsService } from './participants.service';
-import { AuthGuard } from 'src/common/guards/auth.guard';
+import { AuthGuard } from '../common/guards/auth.guard';
 import { CreateParticipantDto } from './Dtos/create-participant.dto';
 import { UpdateParticipantDto } from './Dtos/update-participant.dto';
 

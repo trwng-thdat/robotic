@@ -10,7 +10,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { TeamsService } from './teams.service';
-import { AuthGuard } from 'src/common/guards/auth.guard';
+import { AuthGuard } from '../common/guards/auth.guard';
 import { CreateTeamDto } from './Dtos/create-team.dto';
 import { UpdateTeamDto } from './Dtos/update-team.dto';
 
