@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Footer from './components/Footer';
+import { Roboto } from 'next/font/google';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -18,6 +19,13 @@ export const metadata: Metadata = {
   description: 'Stem laboratory at HCMUS',
 };
 
+const roboto = Roboto({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['300', '400', '500', '700', '900'],
+  variable: '--font-roboto',
+  display: 'swap',
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -26,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased ${roboto.className}`}
       >
         {children}
         <Footer />
