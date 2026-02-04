@@ -2,58 +2,92 @@ import { Facebook, Instagram, Twitter, Mail, Phone } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-100 text-gray-300 py-8 border-t border-t-gray-300 mt-5">
-      <div className="mx-10 px-6 grid grid-cols-1 md:grid-cols-3 gap-15 text-gray-600">
-        <div>
-          <h2 className="text-lg font-semibold mb-3">Robotic</h2>
-          <p className="text-sm">
-            CLB được thành lập nhằm mục đích phát triển kỹ năng và đam mê về
-            robot.
-          </p>
-        </div>
-
-        <div>
-          <h2 className="text-lg font-semibold mb-3">Liên kết nhanh</h2>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <span>
-                Trường đại học Khoa học tự nhiên, 227 Nguyễn Văn Cừ, Phường 4,
-                Quận 5, Thành phố Hồ Chí Minh, Việt Nam
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="text-lg font-semibold mb-3">Liên hệ</h2>
-          <div className="flex flex-col space-y-2 text-sm">
-            <span className="flex items-center gap-2">
-              <Phone size={16} /> 0858753607
-            </span>
-            <span className="flex items-center gap-2">
-              <Mail size={16} /> hcmusrobotic@gmail.com
-            </span>
+    <footer className="bg-slate-900 text-white py-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-6">
+        <div className="grid md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold">
+                T
+              </div>
+              <span className="font-bold">ROBOCUS</span>
+            </div>
+            <p className="text-slate-400 text-sm">
+              Sân chơi công nghệ cho thế hệ trẻ đam mê robotics.
+            </p>
           </div>
-
-          <div className="flex gap-4 mt-4 text-gray-500">
-            <a
-              href="https://www.facebook.com/RoboticsHCMUS"
-              className="hover:text-blue-600"
-            >
-              <Facebook size={18} />
-            </a>
-            <a href="#" className="hover:text-pink-500">
-              <Instagram size={18} />
-            </a>
-            <a href="#" className="hover:text-sky-500">
-              <Twitter size={18} />
-            </a>
+          <div>
+            <h4 className="font-bold mb-4">Điều Hướng</h4>
+            <ul className="space-y-2 text-slate-400 text-sm">
+              <li>
+                <a href="#intro" className="hover:text-white transition">
+                  Giới Thiệu
+                </a>
+              </li>
+              <li>
+                <a href="#about" className="hover:text-white transition">
+                  Về Cuộc Thi
+                </a>
+              </li>
+              <li>
+                <a href="#rules" className="hover:text-white transition">
+                  Thể Lệ
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-bold mb-4">Thông Tin</h4>
+            <ul className="space-y-2 text-slate-400 text-sm">
+              <li>
+                <a href="#news" className="hover:text-white transition">
+                  Tin Tức
+                </a>
+              </li>
+              <li>
+                <a href="#timeline" className="hover:text-white transition">
+                  Timeline
+                </a>
+              </li>
+              <li>
+                <a href="#history" className="hover:text-white transition">
+                  Lịch Sử
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-white transition">
+                  Bảng Vinh Danh
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-bold mb-4">Kết Nối</h4>
+            <ul className="space-y-2 text-slate-400 text-sm">
+              <li>
+                <a
+                  href="https://facebook.com/roboticshcmus"
+                  className="hover:text-white transition"
+                >
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-white transition">
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-white transition">
+                  Discord
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
-      </div>
-
-      <div className="mt-8 text-center text-gray-500 text-sm border-t border-gray-300 pt-4">
-        © {new Date().getFullYear()} Hcmus Robotic. All rights reserved.
+        <div className="border-t border-slate-800 pt-8 text-center text-slate-400 text-sm">
+          <p>© 2026 ROBOCUS. Tất cả các quyền được bảo lưu.</p>
+        </div>
       </div>
     </footer>
   );
