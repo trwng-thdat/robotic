@@ -1,74 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export default function Home() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const router = useRouter();
 
   return (
     <div className="bg-white text-foreground min-h-screen">
       {/* Navigation */}
-      <header className="sticky top-0 z-50 bg-white border-b border-border">
-        <nav className="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">
-              T
-            </div>
-            <span className="font-bold text-xl">ROBOCUS</span>
-          </div>
-
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#intro" className="hover:text-primary transition">
-              Giới Thiệu
-            </a>
-            <a href="#about" className="hover:text-primary transition">
-              Về Cuộc Thi
-            </a>
-            <a href="#rules" className="hover:text-primary transition">
-              Thể Lệ
-            </a>
-            <a href="#timeline" className="hover:text-primary transition">
-              Timeline
-            </a>
-            <a href="#history" className="hover:text-primary transition">
-              Lịch Sử
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </nav>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden border-t border-border bg-white">
-            <div className="px-4 py-4 flex flex-col gap-4">
-              <a href="#intro" className="hover:text-primary transition">
-                Giới Thiệu
-              </a>
-              <a href="#about" className="hover:text-primary transition">
-                Về Cuộc Thi
-              </a>
-              <a href="#rules" className="hover:text-primary transition">
-                Thể Lệ
-              </a>
-              <a href="#timeline" className="hover:text-primary transition">
-                Timeline
-              </a>
-              <a href="#history" className="hover:text-primary transition">
-                Lịch Sử
-              </a>
-            </div>
-          </div>
-        )}
-      </header>
 
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-white to-slate-50 py-20 md:py-32">
@@ -91,10 +32,10 @@ export default function Home() {
                 bạn đam mê robotics và trí tuệ nhân tạo.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 pt-6">
-                <button className="px-8 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition text-center">
+                <button className="px-8 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition text-center cursor-pointer">
                   Đăng Ký Ngay
                 </button>
-                <button className="px-8 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary/5 transition text-center">
+                <button className="px-8 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary/5 transition text-center cursor-pointer">
                   Tìm Hiểu Thêm
                 </button>
               </div>
@@ -227,20 +168,27 @@ export default function Home() {
               {
                 letter: 'A',
                 title: 'Bảng A',
-                desc: 'Dành cho thí sinh có kinh nghiệm lập trình và robotics nâng cao.',
+                desc: 'Dành cho những bạn mới bắt đầu, muốn khám phá thế giới robotics.',
+                path: 'table/a',
               },
               {
                 letter: 'B',
                 title: 'Bảng B',
                 desc: 'Dành cho thí sinh có kiến thức cơ bản về lập trình và robotics.',
+                path: 'table/b',
               },
               {
                 letter: 'C',
                 title: 'Bảng C',
-                desc: 'Dành cho những bạn mới bắt đầu, muốn khám phá thế giới robotics.',
+                desc: 'Dành cho thí sinh có kinh nghiệm lập trình và robotics nâng cao.',
+                path: 'table/c',
               },
             ].map((item, i) => (
-              <div key={i} className="group relative">
+              <div
+                key={i}
+                className="group relative cursor-pointer"
+                onClick={() => router.push(item.path)}
+              >
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-3xl opacity-0 group-hover:opacity-100 transition blur" />
                 <div className="relative bg-white p-8 rounded-3xl border-2 border-primary hover:shadow-xl transition">
                   <div className="text-6xl font-black text-primary/20 mb-4">
@@ -350,9 +298,9 @@ export default function Home() {
                 desc: 'Tiếp nối thành công, ROBOCUS 2024 đã mở rộng quy mô với các bảng đấu chuyên sâu hơn. Không khí sôi động, cạnh tranh nhưng tràn đầy tinh thần học hỏi.',
               },
               {
-                year: '2026',
-                title: 'ROBOCUS 2026',
-                desc: 'Năm thứ 4 với nhiều sự đổi mới và sáng tạo. Mang đến sân chơi bổ ích hơn với quy mô lớn hơn và chất lượng tốt hơn.',
+                year: '2025',
+                title: 'ROBOCUS 2025',
+                desc: 'Năm thứ 3 với nhiều sự đổi mới và sáng tạo. Mang đến sân chơi bổ ích hơn với quy mô lớn hơn và chất lượng tốt hơn. Cũng là kỉ niệm 10 năm thành lập của CLB Robotics - IoT',
               },
             ].map((item, i) => (
               <div
@@ -441,88 +389,6 @@ export default function Home() {
           </a>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-slate-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold">
-                  T
-                </div>
-                <span className="font-bold">ROBOCUS</span>
-              </div>
-              <p className="text-slate-400 text-sm">
-                Sân chơi công nghệ cho thế hệ trẻ đam mê robotics.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-bold mb-4">Điều Hướng</h4>
-              <ul className="space-y-2 text-slate-400 text-sm">
-                <li>
-                  <a href="#intro" className="hover:text-white transition">
-                    Giới Thiệu
-                  </a>
-                </li>
-                <li>
-                  <a href="#about" className="hover:text-white transition">
-                    Về Cuộc Thi
-                  </a>
-                </li>
-                <li>
-                  <a href="#rules" className="hover:text-white transition">
-                    Thể Lệ
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-bold mb-4">Thông Tin</h4>
-              <ul className="space-y-2 text-slate-400 text-sm">
-                <li>
-                  <a href="#timeline" className="hover:text-white transition">
-                    Timeline
-                  </a>
-                </li>
-                <li>
-                  <a href="#history" className="hover:text-white transition">
-                    Lịch Sử
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition">
-                    Bảng Vinh Danh
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-bold mb-4">Kết Nối</h4>
-              <ul className="space-y-2 text-slate-400 text-sm">
-                <li>
-                  <a href="#" className="hover:text-white transition">
-                    Facebook
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition">
-                    Instagram
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-white transition">
-                    Discord
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-slate-800 pt-8 text-center text-slate-400 text-sm">
-            <p>© 2026 ROBOCUS. Tất cả các quyền được bảo lưu.</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
