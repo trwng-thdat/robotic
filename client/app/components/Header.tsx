@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import Link from 'next/link';
 
 const Header = () => {
   const router = useRouter();
@@ -21,24 +22,24 @@ const Header = () => {
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8">
-          <a href="#intro" className="hover:text-primary transition">
+          <Link href="/#intro" className="hover:text-primary transition">
             Giới Thiệu
-          </a>
-          <a href="#about" className="hover:text-primary transition">
+          </Link>
+          <Link href="/#about" className="hover:text-primary transition">
             Về Cuộc Thi
-          </a>
-          <a href="#news" className="hover:text-primary transition">
+          </Link>
+          <Link href="/news" className="hover:text-primary transition">
             Tin Tức
-          </a>
-          <a href="#rules" className="hover:text-primary transition">
+          </Link>
+          <Link href="/#rules" className="hover:text-primary transition">
             Thể Lệ
-          </a>
-          <a href="#timeline" className="hover:text-primary transition">
+          </Link>
+          <Link href="/#timeline" className="hover:text-primary transition">
             Timeline
-          </a>
-          <a href="#history" className="hover:text-primary transition">
+          </Link>
+          <Link href="/#history" className="hover:text-primary transition">
             Lịch Sử
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
