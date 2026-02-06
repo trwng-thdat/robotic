@@ -1,7 +1,7 @@
 'use client';
 
-import { AdminSidebar } from '../components/admin-sidebar';
-import { AdminStatCard } from '../components/admin-stat-card';
+import { AdminSidebar } from '../../components/admin-sidebar';
+import { AdminStatCard } from '../../components/admin-stat-card';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
