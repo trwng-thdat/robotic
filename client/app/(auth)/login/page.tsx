@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Spinner } from '@/components/ui/spinner';
 import { toast } from 'sonner';
-import { login } from '@/app/api/login/route';
 
 const Page = () => {
   const [email, setEmail] = useState('');
@@ -21,9 +20,15 @@ const Page = () => {
     setIsSubmitting(true);
 
     try {
-      const res = await login(email, password);
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
+      });
 
-      if (res) {
+      if (res.ok) {
         toast.success('Login successful!');
         window.location.href = '/admin';
       } else {
