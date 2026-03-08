@@ -2,22 +2,30 @@ import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthenticationModule } from './authentication/authentication.module';
-import { EventsModule } from './events/events.module';
-import { TeamsModule } from './teams/teams.module';
-import { ParticipantsModule } from './participants/participants.module';
-import { SettingsModule } from './settings/settings.module';
+
 import { PrismaService } from './prisma.service';
 import { PrismaModule } from './prisma.module';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
+
 import { AuthMiddleware } from './common/middleware/auth.middleware';
+import { TimelinesModule } from './timelines/timelines.module';
+import { StageRulesModule } from './stage-rules/stage-rules.module';
+import { UploadModule } from './upload/upload.module';
+import { NewsModule } from './news/news.module';
 
 @Module({
   imports: [
+    ServeStaticModule.forRoot({
+      rootPath: join(process.cwd(), 'uploads'),
+      serveRoot: '/uploads/',
+    }),
     AuthenticationModule,
     PrismaModule,
-    EventsModule,
-    TeamsModule,
-    ParticipantsModule,
-    SettingsModule,
+    TimelinesModule,
+    StageRulesModule,
+    UploadModule,
+    NewsModule,
   ],
   controllers: [AppController],
   providers: [AppService, PrismaService],
