@@ -57,11 +57,11 @@ Upload ảnh lên server. Dùng để lấy URL nhúng vào HTML content.
 ```json
 {
   "message": "Upload successful",
-  "url": "/uploads/1741443234567-123456789.jpg"
+  "url": "https://[project_id].supabase.co/storage/v1/object/public/[bucket_name]/1741443234567-123456789.jpg"
 }
 ```
 
-> Dùng URL này để nhúng ảnh vào HTML: `<img src="/uploads/xxx.jpg">`
+> Dùng URL này để nhúng ảnh vào HTML: `<img src="https://...">`
 
 ---
 
