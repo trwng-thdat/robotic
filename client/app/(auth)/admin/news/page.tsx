@@ -1,9 +1,41 @@
+'use client';
+
 import { AdminSidebar } from '@/app/components/admin-sidebar';
+import NewCard from '@/app/components/news/NewCard';
 import { Search } from 'lucide-react';
 import Link from 'next/link';
-import React from 'react';
+import { useEffect, useState } from 'react';
+
+export interface New {
+  id: string;
+  title: string;
+  thumbnail_url: string;
+  description: string;
+  html_content: string;
+  is_published: boolean;
+  created_at: string;
+  updated_at: string;
+}
 
 const page = () => {
+  const [news, setNews] = useState<New[]>([]);
+
+  useEffect(() => {
+    // get news from api
+    const getNews = async () => {
+      const res = await fetch('/api/news', {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      const data = await res.json();
+      setNews(data.data);
+    };
+
+    getNews();
+  }, []);
+
   return (
     <div className="flex min-h-screen bg-background">
       <AdminSidebar />
@@ -29,6 +61,12 @@ const page = () => {
               + Bài viết mới
             </button>
           </Link>
+        </div>
+
+        <div className="flex flex-col gap-4 mt-6">
+          {news.map(item => (
+            <NewCard key={item.id} news={item} />
+          ))}
         </div>
       </main>
     </div>
