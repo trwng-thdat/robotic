@@ -35,6 +35,7 @@ model news {
   thumbnail_url String?
   description   String?
   html_content  String
+  is_published  Boolean  @default(false)
   created_at    DateTime @default(now()) @db.Timestamptz(6)
   updated_at    DateTime @default(now()) @db.Timestamptz(6)
 }
