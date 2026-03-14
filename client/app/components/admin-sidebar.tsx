@@ -10,6 +10,7 @@ import {
   Settings,
   LogOut,
   Menu,
+  Newspaper,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
@@ -24,6 +25,7 @@ export function AdminSidebar() {
     { href: '/admin/teams', label: 'Đội Thi', icon: Trophy },
     { href: '/admin/events', label: 'Sự Kiện', icon: Calendar },
     { href: '/admin/settings', label: 'Cài Đặt', icon: Settings },
+    { href: '/admin/news', label: 'Tin Tức', icon: Newspaper },
   ];
 
   const isActive = (href: string) => pathname === href;

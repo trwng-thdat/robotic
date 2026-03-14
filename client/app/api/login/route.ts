@@ -4,16 +4,13 @@ export const POST = async (request: Request) => {
   try {
     const { email, password } = await request.json();
 
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_SERVER_URL}/authentication/login`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, password }),
-      }
-    );
+    const res = await fetch(`${process.env.SERVER_URL}/authentication/login`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email, password }),
+    });
 
     if (!res.ok) {
       return NextResponse.json({ success: false }, { status: res.status });
