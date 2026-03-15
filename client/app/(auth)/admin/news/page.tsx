@@ -6,6 +6,7 @@ import { Search } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export interface New {
   id: string;
@@ -20,6 +21,7 @@ export interface New {
 
 const page = () => {
   const [news, setNews] = useState<New[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   const getNews = async () => {
     const res = await fetch('/api/news', {
@@ -33,7 +35,20 @@ const page = () => {
   };
 
   useEffect(() => {
-    getNews();
+    const fetchNewsData = async () => {
+      try {
+        setIsLoading(true);
+        await getNews();
+      } catch (err) {
+        const msg =
+          err instanceof Error ? err.message : 'Lỗi xảy ra khi tải tin tức';
+        toast.error(msg);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchNewsData();
   }, []);
 
   const handleDelete = async (id: string) => {
@@ -42,7 +57,7 @@ const page = () => {
         method: 'DELETE',
       });
       const data = await res.json();
-      
+
       if (data.success) {
         toast.success('Xóa bài viết thành công');
         setNews(prev => prev.filter(item => item.id !== id));
@@ -82,11 +97,42 @@ const page = () => {
           </Link>
         </div>
 
-        <div className="flex flex-col gap-4 mt-6">
-          {news.map(item => (
-            <NewCard key={item.id} news={item} onDelete={handleDelete} />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="flex flex-col gap-4 mt-6">
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl border bg-card text-card-foreground shadow opacity-70"
+              >
+                <Skeleton className="w-full sm:w-48 h-32 shrink-0 rounded-md" />
+                <div className="flex-1 flex flex-col justify-between h-full py-1 w-full">
+                  <div>
+                    <div className="flex items-start gap-3 mb-2">
+                      <Skeleton className="h-7 w-3/4 rounded-md" />
+                      <Skeleton className="h-6 w-24 rounded-full" />
+                    </div>
+                    <Skeleton className="h-4 w-full mb-2" />
+                    <Skeleton className="h-4 w-4/5 mb-4" />
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <Skeleton className="h-4 w-32" />
+                    <Skeleton className="h-4 w-32" />
+                  </div>
+                </div>
+                <div className="flex sm:flex-col gap-2 shrink-0 sm:ml-4 self-end sm:self-center w-full sm:w-auto mt-4 sm:mt-0">
+                  <Skeleton className="h-10 w-full sm:w-28 rounded-md" />
+                  <Skeleton className="h-10 w-full sm:w-28 rounded-md" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-4 mt-6">
+            {news.map(item => (
+              <NewCard key={item.id} news={item} onDelete={handleDelete} />
+            ))}
+          </div>
+        )}
       </main>
     </div>
   );
