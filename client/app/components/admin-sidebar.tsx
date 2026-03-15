@@ -20,11 +20,11 @@ export function AdminSidebar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
-    { href: '/admin', label: 'Dashboard', icon: BarChart3 },
-    { href: '/admin/participants', label: 'Thí Sinh', icon: Users },
-    { href: '/admin/teams', label: 'Đội Thi', icon: Trophy },
-    { href: '/admin/events', label: 'Sự Kiện', icon: Calendar },
-    { href: '/admin/settings', label: 'Cài Đặt', icon: Settings },
+    // { href: '/admin', label: 'Dashboard', icon: BarChart3 },
+    // { href: '/admin/participants', label: 'Thí Sinh', icon: Users },
+    // { href: '/admin/teams', label: 'Đội Thi', icon: Trophy },
+    // { href: '/admin/events', label: 'Sự Kiện', icon: Calendar },
+    // { href: '/admin/settings', label: 'Cài Đặt', icon: Settings },
     { href: '/admin/news', label: 'Tin Tức', icon: Newspaper },
   ];
 
