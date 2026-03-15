@@ -2,11 +2,27 @@ import type { New } from '@/app/(auth)/admin/news/page';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { Trash2, Pencil } from 'lucide-react';
 import { formatDate } from '@/lib/format';
 import Link from 'next/link';
 
-const NewCard = ({ news }: { news: New }) => {
+interface NewCardProps {
+  news: New;
+  onDelete?: (id: string) => void;
+}
+
+const NewCard = ({ news, onDelete }: NewCardProps) => {
   return (
     <Card className="flex flex-col sm:flex-row items-center gap-4 p-4 hover:bg-muted/30 transition-colors">
       {/* Thumbnail */}
@@ -56,7 +72,7 @@ const NewCard = ({ news }: { news: New }) => {
 
       {/* Actions */}
       <div className="flex sm:flex-col gap-2 shrink-0 sm:ml-4 self-end sm:self-center w-full sm:w-auto mt-4 sm:mt-0">
-        <Link href={`/admin/news/edit/${news.id}`} className="w-full sm:w-auto">
+        <Link href={`/admin/news/${news.id}`} className="w-full sm:w-auto">
           <Button
             variant="outline"
             className="w-full flex items-center gap-2 justify-center"
@@ -65,13 +81,34 @@ const NewCard = ({ news }: { news: New }) => {
             <span>Chỉnh Sửa</span>
           </Button>
         </Link>
-        <Button
-          variant="outline"
-          className="w-full flex items-center gap-2 text-destructive hover:text-destructive hover:bg-destructive/10 justify-center"
-        >
-          <Trash2 className="w-4 h-4" />
-          <span>Xóa</span>
-        </Button>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button
+              variant="outline"
+              className="w-full flex items-center gap-2 text-destructive hover:text-destructive hover:bg-destructive/10 justify-center"
+            >
+              <Trash2 className="w-4 h-4" />
+              <span>Xóa</span>
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Xác nhận xóa bài viết?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Hành động này không thể hoàn tác. Bài viết sẽ bị xóa vĩnh viễn khỏi hệ thống.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Hủy</AlertDialogCancel>
+              <AlertDialogAction
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                onClick={() => onDelete?.(news.id)}
+              >
+                Xóa
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     </Card>
   );

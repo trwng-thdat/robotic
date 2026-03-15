@@ -5,6 +5,7 @@ import NewCard from '@/app/components/news/NewCard';
 import { Search } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 
 export interface New {
   id: string;
@@ -20,21 +21,39 @@ export interface New {
 const page = () => {
   const [news, setNews] = useState<New[]>([]);
 
-  useEffect(() => {
-    // get news from api
-    const getNews = async () => {
-      const res = await fetch('/api/news', {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-      const data = await res.json();
-      setNews(data.data);
-    };
+  const getNews = async () => {
+    const res = await fetch('/api/news', {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    const data = await res.json();
+    setNews(data.data);
+  };
 
+  useEffect(() => {
     getNews();
   }, []);
+
+  const handleDelete = async (id: string) => {
+    try {
+      const res = await fetch(`/api/news/${id}`, {
+        method: 'DELETE',
+      });
+      const data = await res.json();
+      
+      if (data.success) {
+        toast.success('Xóa bài viết thành công');
+        setNews(prev => prev.filter(item => item.id !== id));
+      } else {
+        toast.error(data.message || 'Xóa bài viết thất bại');
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error('Có lỗi xảy ra khi xóa bài viết');
+    }
+  };
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -65,7 +84,7 @@ const page = () => {
 
         <div className="flex flex-col gap-4 mt-6">
           {news.map(item => (
-            <NewCard key={item.id} news={item} />
+            <NewCard key={item.id} news={item} onDelete={handleDelete} />
           ))}
         </div>
       </main>
