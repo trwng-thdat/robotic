@@ -1,4 +1,5 @@
 'use client';
+
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState, useRef } from 'react';
 import { toast } from 'sonner';
@@ -8,18 +9,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import dynamic from 'next/dynamic';
-
-const Editor = dynamic(
-  () => import('@tinymce/tinymce-react').then(mod => mod.Editor),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="h-[400px] w-full border border-border rounded-md flex items-center justify-center bg-muted/30">
-        <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
-      </div>
-    ),
-  }
-);
+import TinyMCE from '@/app/components/news/TinyMCE';
 
 const page = () => {
   const { id } = useParams();
@@ -33,6 +23,7 @@ const page = () => {
   const [summary, setSummary] = useState('');
   const [isPublished, setIsPublished] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [htmlContent, setHtmlContent] = useState('');
 
   const handleUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     try {
@@ -82,6 +73,7 @@ const page = () => {
     setThumbnailUrl(data.data.thumbnail_url);
     setSummary(data.data.description);
     setIsPublished(data.data.is_published);
+    setHtmlContent(data.data.html_content);
   };
 
   useEffect(() => {
@@ -95,8 +87,6 @@ const page = () => {
       toast.error('Vui lòng nhập tiêu đề bài viết');
       return;
     }
-
-    const htmlContent = editorRef.current ? editorRef.current.getContent() : '';
 
     if (!htmlContent.trim()) {
       toast.error('Vui lòng nhập nội dung bài viết');
@@ -283,101 +273,6 @@ const page = () => {
                 Tóm tắt xuất hiện trong danh sách bài viết (100-200 ký tự)
               </p>
             </Card>
-
-            {/* Nội dung - TinyMCE */}
-            <Card className="p-6">
-              <label className="block text-sm font-semibold mb-3">
-                Nội Dung <span className="text-red-500">*</span>
-              </label>
-              {newsItem ? (
-                <Editor
-                  initialValue={(newsItem as any).html_content || ''}
-                  onInit={(_evt, editor) => (editorRef.current = editor)}
-                  tinymceScriptSrc="/tinymce/tinymce.min.js"
-                  licenseKey="gpl"
-                  init={{
-                    height: 400,
-                    menubar: true,
-                    plugins: [
-                      'advlist',
-                      'autolink',
-                      'lists',
-                      'link',
-                      'image',
-                      'charmap',
-                      'preview',
-                      'anchor',
-                      'searchreplace',
-                      'visualblocks',
-                      'code',
-                      'fullscreen',
-                      'insertdatetime',
-                      'media',
-                      'table',
-                      'help',
-                      'wordcount',
-                    ],
-                    toolbar:
-                      'undo redo | blocks | ' +
-                      'bold italic forecolor | alignleft aligncenter ' +
-                      'alignright alignjustify | bullist numlist outdent indent | ' +
-                      'image link | removeformat | help',
-                    automatic_uploads: true,
-                    file_picker_types: 'image',
-                    images_upload_handler: async (blobInfo: any) => {
-                      const formData = new FormData();
-                      formData.append(
-                        'image',
-                        blobInfo.blob(),
-                        blobInfo.filename()
-                      );
-
-                      const res = await fetch('/api/thumbnail/upload', {
-                        method: 'POST',
-                        body: formData,
-                      });
-
-                      const data = await res.json();
-
-                      if (!res.ok || !data.success) {
-                        throw new Error(data.message || 'Upload failed');
-                      }
-
-                      return data.url;
-                    },
-                    image_dimensions: false, // Tắt ô nhập Width/Height
-                    image_class_list: [
-                      {
-                        title: 'Responsive',
-                        value:
-                          'w-full h-auto object-contain rounded-lg max-h-[600px] my-4',
-                      },
-                    ],
-                    // Ghi đè HTML mặc định của thẻ img khi chèn vào
-                    setup: function (editor) {
-                      editor.on('NodeChange', function (e) {
-                        if (e.element.nodeName === 'IMG') {
-                          // Tự động thêm các class tailwind để ảnh lun responsive và đẹp
-                          e.element.setAttribute(
-                            'class',
-                            'w-full h-auto object-contain rounded-lg max-h-[600px] my-4'
-                          );
-                          e.element.removeAttribute('width');
-                          e.element.removeAttribute('height');
-                        }
-                      });
-                    },
-                    content_style:
-                      'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; } ' +
-                      'img { max-width: 100%; height: auto; border-radius: 8px; max-height: 600px; object-fit: contain; margin: 16px 0; }',
-                  }}
-                />
-              ) : (
-                <div className="h-[400px] w-full border border-border rounded-md flex items-center justify-center bg-muted/30">
-                  <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
-                </div>
-              )}
-            </Card>
           </div>
 
           {/* Right column - Status & Guidelines */}
@@ -434,6 +329,12 @@ const page = () => {
             </Card>
           </div>
         </div>
+
+        {/* Nội dung - TinyMCE */}
+        <TinyMCE
+          newsItem={newsItem}
+          onChange={content => setHtmlContent(content)}
+        />
 
         {/* Bottom actions */}
         <div className="flex justify-end gap-3 mt-8">
