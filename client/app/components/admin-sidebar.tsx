@@ -26,6 +26,7 @@ export function AdminSidebar() {
     // { href: '/admin/events', label: 'Sự Kiện', icon: Calendar },
     // { href: '/admin/settings', label: 'Cài Đặt', icon: Settings },
     { href: '/admin/news', label: 'Tin Tức', icon: Newspaper },
+    { href: '/admin/timeline', label: 'Timeline', icon: Calendar },
   ];
 
   const isActive = (href: string) => pathname === href;

@@ -1,11 +1,113 @@
-'use client';
+import React from 'react';
+import { ChevronDown, Calendar } from 'lucide-react';
+import Link from 'next/link';
 
-import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+/**
+ * Fetch timeline data từ Backend (Public API)
+ * Gọi trực tiếp Backend, không qua BFF route vì đây là public data
+ * Dùng cache: 'no-store' để luôn cập nhật dữ liệu mới nhất
+ */
+async function getTimelines() {
+  try {
+    const res = await fetch(`${process.env.SERVER_URL}/timelines`, {
+      cache: 'no-store',
+    });
 
-export default function Home() {
-  const router = useRouter();
+    if (!res.ok) {
+      console.error('Failed to fetch timelines:', res.statusText);
+      return [];
+    }
+
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error('Error fetching timelines:', error);
+    return [];
+  }
+}
+
+/**
+ * RulesCard Component - Client Component để handle click navigation
+ */
+function RulesCard({
+  letter,
+  title,
+  desc,
+  path,
+}: {
+  letter: string;
+  title: string;
+  desc: string;
+  path: string;
+}) {
+  return (
+    <Link href={path} className="group relative cursor-pointer block">
+      <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-3xl opacity-0 group-hover:opacity-100 transition blur" />
+      <div className="relative bg-white p-8 rounded-3xl border-2 border-primary hover:shadow-xl transition">
+        <div className="text-6xl font-black text-primary/20 mb-4">{letter}</div>
+        <h3 className="text-2xl font-bold mb-3">{title}</h3>
+        <p className="text-slate-600 mb-6">{desc}</p>
+        <button className="text-primary font-semibold hover:text-primary/80 transition flex items-center gap-2">
+          Tìm hiểu thêm{' '}
+          <ChevronDown
+            size={18}
+            className="group-hover:translate-y-1 transition"
+          />
+        </button>
+      </div>
+    </Link>
+  );
+}
+
+/**
+ * TimelineClient Component - Client Component để handle interactivity
+ */
+function TimelineClient({ timelines }: { timelines: any[] }) {
+  if (!timelines || timelines.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-12 max-w-3xl mx-auto">
+        <div className="text-center space-y-4 border-2 border-dashed border-slate-300 rounded-2xl p-8 md:p-12 bg-slate-50/50">
+          <Calendar className="w-16 h-16 text-slate-400 mx-auto" />
+          <p className="text-lg font-semibold text-slate-700">
+            Các mốc thời gian sự kiện đang được Ban Tổ Chức cập nhật
+          </p>
+          <p className="text-slate-600">Vui lòng quay lại sau nhé!</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6 max-w-3xl mx-auto">
+      {timelines.map((item, i) => (
+        <div key={item.id || i} className="flex gap-6">
+          <div className="flex flex-col items-center">
+            <div className="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+              {i + 1}
+            </div>
+            {i < timelines.length - 1 && (
+              <div className="w-1 h-20 bg-gradient-to-b from-primary to-primary/20 mt-2" />
+            )}
+          </div>
+          <div className="pb-8">
+            <div className="text-sm font-bold text-primary uppercase tracking-widest mb-1">
+              {item.date}
+            </div>
+            <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+            <p className="text-slate-600">{item.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * HomePage - Server Component
+ */
+
+export default async function Home() {
+  const timelines = await getTimelines();
 
   return (
     <div className="bg-white text-foreground min-h-screen">
@@ -169,42 +271,28 @@ export default function Home() {
                 letter: 'A',
                 title: 'Bảng A',
                 desc: 'Dành cho những bạn mới bắt đầu, muốn khám phá thế giới robotics.',
-                path: 'table/a',
+                path: '/table/a',
               },
               {
                 letter: 'B',
                 title: 'Bảng B',
                 desc: 'Dành cho thí sinh có kiến thức cơ bản về lập trình và robotics.',
-                path: 'table/b',
+                path: '/table/b',
               },
               {
                 letter: 'C',
                 title: 'Bảng C',
                 desc: 'Dành cho thí sinh có kinh nghiệm lập trình và robotics nâng cao.',
-                path: 'table/c',
+                path: '/table/c',
               },
             ].map((item, i) => (
-              <div
+              <RulesCard
                 key={i}
-                className="group relative cursor-pointer"
-                onClick={() => router.push(item.path)}
-              >
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-3xl opacity-0 group-hover:opacity-100 transition blur" />
-                <div className="relative bg-white p-8 rounded-3xl border-2 border-primary hover:shadow-xl transition">
-                  <div className="text-6xl font-black text-primary/20 mb-4">
-                    {item.letter}
-                  </div>
-                  <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
-                  <p className="text-slate-600 mb-6">{item.desc}</p>
-                  <button className="text-primary font-semibold hover:text-primary/80 transition flex items-center gap-2">
-                    Tìm hiểu thêm{' '}
-                    <ChevronDown
-                      size={18}
-                      className="group-hover:translate-y-1 transition"
-                    />
-                  </button>
-                </div>
-              </div>
+                letter={item.letter}
+                title={item.title}
+                desc={item.desc}
+                path={item.path}
+              />
             ))}
           </div>
         </div>
@@ -222,53 +310,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="space-y-6 max-w-3xl mx-auto">
-            {[
-              {
-                date: '01/02',
-                title: 'Khởi động',
-                desc: 'Bắt đầu cuộc thi ROBOCUS 2026',
-              },
-              {
-                date: '02/02 - 15/02',
-                title: 'Mở cổng đăng ký',
-                desc: 'Các đội có thể bắt đầu đăng ký tham gia',
-              },
-              {
-                date: '16/02 - 20/03',
-                title: 'Tiến hành ôn luyện',
-                desc: 'Các đội tiến hành luyện tập và chuẩn bị',
-              },
-              {
-                date: '21/03 - 27/03',
-                title: 'Ôn luyện tăng cường',
-                desc: 'Giai đoạn chuẩn bị cuối cùng trước thi đấu',
-              },
-              {
-                date: '06/04',
-                title: 'Thi đấu chính thức',
-                desc: 'Diễn ra vòng thi chính thức tại địa điểm dự kiến',
-              },
-            ].map((item, i) => (
-              <div key={i} className="flex gap-6">
-                <div className="flex flex-col items-center">
-                  <div className="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
-                    {i + 1}
-                  </div>
-                  {i < 4 && (
-                    <div className="w-1 h-20 bg-gradient-to-b from-primary to-primary/20 mt-2" />
-                  )}
-                </div>
-                <div className="pb-8">
-                  <div className="text-sm font-bold text-primary uppercase tracking-widest mb-1">
-                    {item.date}
-                  </div>
-                  <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                  <p className="text-slate-600">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <TimelineClient timelines={timelines} />
         </div>
       </section>
 
