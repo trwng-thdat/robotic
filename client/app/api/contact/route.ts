@@ -4,6 +4,7 @@ export const POST = async (request: Request) => {
   try {
     const { registeringEmail, phoneNumber } = await request.json();
 
+    console.log('API nextjs received data:', { registeringEmail, phoneNumber });
     const res = await fetch(`${process.env.SERVER_URL}/email/contact`, {
       method: 'POST',
       headers: {
@@ -11,6 +12,7 @@ export const POST = async (request: Request) => {
       },
       body: JSON.stringify({ registeringEmail, phoneNumber }),
     });
+    console.log('API nextjs received response from server:', res);
 
     if (!res.ok) {
       let message = 'Lỗi gửi email';
