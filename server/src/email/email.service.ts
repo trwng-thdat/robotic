@@ -163,10 +163,10 @@ export class EmailService {
 
       console.log(form);
 
-      this.googleSheetService.appendData(
-        form.registeringEmail,
-        form.phoneNumber,
-      );
+      // this.googleSheetService.appendData(
+      //   form.registeringEmail,
+      //   form.phoneNumber,
+      // );
 
       console.log('Email sent successfully');
     } catch (error) {
