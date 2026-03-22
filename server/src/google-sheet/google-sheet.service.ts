@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { google } from 'googleapis';
-import path from 'path/win32';
 
 @Injectable()
 export class GoogleSheetService {
@@ -25,8 +24,33 @@ export class GoogleSheetService {
       range: "'Trang tính1'!A:C",
       valueInputOption: 'USER_ENTERED',
       requestBody: {
-        values: [[email, phoneNumber, new Date().toISOString()]],
+        values: [
+          [
+            email,
+            phoneNumber,
+            this.convertDateToVietnameseTimezone(new Date()),
+          ],
+        ],
       },
     });
   }
+
+  // Helper function
+  convertDateToVietnameseTimezone = (date: Date): string => {
+    const parts = new Intl.DateTimeFormat('vi-VN', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).formatToParts(date);
+
+    const getPart = (type: Intl.DateTimeFormatPartTypes) =>
+      parts.find((part) => part.type === type)?.value ?? '';
+
+    return `${getPart('day')}/${getPart('month')}/${getPart('year')} ${getPart('hour')}:${getPart('minute')}:${getPart('second')}`;
+  };
 }

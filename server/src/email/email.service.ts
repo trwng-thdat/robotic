@@ -163,7 +163,7 @@ export class EmailService {
 
       console.log(form);
 
-      await this.googleSheetService.appendData(
+      this.googleSheetService.appendData(
         form.registeringEmail,
         form.phoneNumber,
       );
