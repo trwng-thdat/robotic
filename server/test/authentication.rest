@@ -2,7 +2,7 @@ POST http://localhost:4000/authentication/register
 Content-Type: application/json
 
 {
-    "email": "truongthanhdat0305@gmail.com",
+    "email": "admin",
     "password": "123"
 }
 
@@ -11,13 +11,13 @@ POST http://localhost:4000/authentication/login
 Content-Type: application/json
 
 {
-    "email": "truongthanhdat0305@gmail.com",
+    "email": "admin",
     "password": "123"
 }   
 
 ###
 GET http://localhost:4000/test-protected
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiMTBjMzE2Zi0xODgxLTQ3OTItYWFmNS1mYzcxZjhhOTliODYiLCJlbWFpbCI6InRydW9uZ3RoYW5oZGF0MDMwNUBnbWFpbC5jb20iLCJpYXQiOjE3Njk1MzU5NDUsImV4cCI6MTc2OTYyMjM0NX0.rfpVVgAPWKOP4-sr706xB0FlOch6awDuJecXuLFmQT0
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkM2EzYWQ4ZC04MTE0LTQ1M2UtYTBiZi1kMDQ3OTA1MzVhODkiLCJlbWFpbCI6ImFkbWluIiwiaWF0IjoxNzc0MTYyMzM4LCJleHAiOjE3NzQyNDg3Mzh9.EpvuPvgVVMf4XvDgudvQsiYbTJazEepYqLaX0jvuufA
 
 ###
 POST http://localhost:4000/email/contact

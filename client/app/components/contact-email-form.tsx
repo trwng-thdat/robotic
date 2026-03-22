@@ -17,7 +17,7 @@ export function ContactEmailForm() {
 
     try {
       console.log('start fetch');
-      const response = await fetch('/api/contact', {
+      const response = await fetch('/api/request', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

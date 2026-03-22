@@ -1,4 +1,3 @@
-import React from 'react';
 import { ChevronDown, Calendar } from 'lucide-react';
 import Link from 'next/link';
 import { ContactEmailForm } from '@/app/components/contact-email-form';
