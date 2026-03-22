@@ -28,6 +28,7 @@ export const POST = async (request: Request) => {
 
     return response;
   } catch (error) {
-    return NextResponse.json({ success: false }, { status: 500 });
+    const msg = error instanceof Error ? error.message : 'Lỗi đăng nhập';
+    return NextResponse.json({ success: false, message: msg }, { status: 500 });
   }
 };

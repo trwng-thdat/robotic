@@ -11,18 +11,28 @@ import { TimelinesModule } from './timelines/timelines.module';
 import { StageRulesModule } from './stage-rules/stage-rules.module';
 import { UploadModule } from './upload/upload.module';
 import { NewsModule } from './news/news.module';
+import { EmailModule } from './email/email.module';
+import { ConfigModule } from '@nestjs/config';
+import { GoogleSheetService } from './google-sheet/google-sheet.service';
+import { GoogleSheetModule } from './google-sheet/google-sheet.module';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    GoogleSheetModule,
+    EmailModule,
     AuthenticationModule,
     PrismaModule,
     TimelinesModule,
     StageRulesModule,
     UploadModule,
     NewsModule,
+    GoogleSheetModule,
   ],
   controllers: [AppController],
-  providers: [AppService, PrismaService],
+  providers: [AppService, PrismaService, GoogleSheetService],
   exports: [PrismaService],
 })
 export class AppModule implements NestModule {

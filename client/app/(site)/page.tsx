@@ -1,6 +1,23 @@
 import React from 'react';
 import { ChevronDown, Calendar } from 'lucide-react';
 import Link from 'next/link';
+import { ContactEmailForm } from '@/app/components/contact-email-form';
+
+interface Time {
+  id: string;
+  date: Date;
+  title: string;
+  description: string;
+}
+
+async function convertDate(date: Date) {
+  const options: Intl.DateTimeFormatOptions = {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  };
+  return date.toLocaleDateString('vi-VN', options);
+}
 
 /**
  * Fetch timeline data từ Backend (Public API)
@@ -19,7 +36,11 @@ async function getTimelines() {
     }
 
     const data = await res.json();
-    return Array.isArray(data) ? data : [];
+    const timelines = Array.isArray(data) ? data : [];
+    const sortedTimelines = timelines.sort(
+      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+    );
+    return sortedTimelines;
   } catch (error) {
     console.error('Error fetching timelines:', error);
     return [];
@@ -62,7 +83,7 @@ function RulesCard({
 /**
  * TimelineClient Component - Client Component để handle interactivity
  */
-function TimelineClient({ timelines }: { timelines: any[] }) {
+function TimelineClient({ timelines }: { timelines: Time[] }) {
   if (!timelines || timelines.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 max-w-3xl mx-auto">
@@ -91,7 +112,7 @@ function TimelineClient({ timelines }: { timelines: any[] }) {
           </div>
           <div className="pb-8">
             <div className="text-sm font-bold text-primary uppercase tracking-widest mb-1">
-              {item.date}
+              {convertDate(new Date(item.date))}
             </div>
             <h3 className="text-xl font-bold mb-2">{item.title}</h3>
             <p className="text-slate-600">{item.description}</p>
@@ -395,40 +416,16 @@ export default async function Home() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-16 md:py-24 bg-primary text-white">
+      <section id="contact" className="py-16 md:py-24 bg-primary text-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Liên Hệ Với Chúng Tôi
           </h2>
           <p className="text-lg opacity-90 max-w-2xl mx-auto mb-12">
-            Có câu hỏi hoặc muốn tìm hiểu thêm về ROBOCUS 2026? Hãy liên hệ với
-            chúng tôi.
+            Để lại email để nhận thông tin mới nhất từ ROBOCUS 2026.
           </p>
 
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {[
-              { icon: '📧', title: 'Email', value: 'ROBOCUS@example.com' },
-              { icon: '📱', title: 'Hotline/Zalo', value: '0366.399.748' },
-              {
-                icon: '📍',
-                title: 'Địa Chỉ',
-                value: '227 Nguyễn Văn Cừ, TP. Hồ Chí Minh',
-              },
-            ].map((item, i) => (
-              <div key={i} className="bg-white/10 backdrop-blur p-6 rounded-xl">
-                <div className="text-3xl mb-2">{item.icon}</div>
-                <div className="font-semibold mb-1">{item.title}</div>
-                <div className="opacity-90">{item.value}</div>
-              </div>
-            ))}
-          </div>
-
-          <a
-            href="https://facebook.com/roboticshcmus"
-            className="inline-block px-8 py-3 bg-white text-primary rounded-lg font-semibold hover:bg-slate-100 transition"
-          >
-            Theo Dõi Fanpage
-          </a>
+          <ContactEmailForm />
         </div>
       </section>
     </div>

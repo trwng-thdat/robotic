@@ -18,3 +18,15 @@ Content-Type: application/json
 ###
 GET http://localhost:4000/test-protected
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiMTBjMzE2Zi0xODgxLTQ3OTItYWFmNS1mYzcxZjhhOTliODYiLCJlbWFpbCI6InRydW9uZ3RoYW5oZGF0MDMwNUBnbWFpbC5jb20iLCJpYXQiOjE3Njk1MzU5NDUsImV4cCI6MTc2OTYyMjM0NX0.rfpVVgAPWKOP4-sr706xB0FlOch6awDuJecXuLFmQT0
+
+###
+POST http://localhost:4000/email/contact
+Content-Type: application/json
+
+{
+    "registeringEmail": "truongthanhdat6879@gmail.com",
+    "phoneNumber": "0329393939"
+}
+
+###
+GET http://localhost:4000/google-sheet

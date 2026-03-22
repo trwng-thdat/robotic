@@ -14,9 +14,12 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export function AdminSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
@@ -30,6 +33,14 @@ export function AdminSidebar() {
   ];
 
   const isActive = (href: string) => pathname === href;
+
+  const handleLogout = async () => {
+    await fetch('/api/logout', {
+      method: 'POST',
+    });
+
+    router.replace('/login');
+  };
 
   return (
     <>
@@ -73,7 +84,11 @@ export function AdminSidebar() {
         </nav>
 
         <div className="absolute bottom-4 left-4 right-4">
-          <Button variant="outline" className="w-full gap-2 bg-transparent">
+          <Button
+            variant="outline"
+            className="w-full gap-2 bg-transparent"
+            onClick={handleLogout}
+          >
             <LogOut className="w-4 h-4" />
             Đăng Xuất
           </Button>

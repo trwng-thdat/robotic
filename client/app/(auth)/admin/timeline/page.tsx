@@ -54,9 +54,9 @@ const TimelineListPage = () => {
   }, []);
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Bạn có chắc muốn xóa mốc thời gian này không?')) {
-      return;
-    }
+    // if (!window.confirm('Bạn có chắc muốn xóa mốc thời gian này không?')) {
+    //   return;
+    // }
 
     setDeletingId(id);
 

@@ -40,6 +40,9 @@ const Header = () => {
           <Link href="/#history" className="hover:text-primary transition">
             Lịch Sử
           </Link>
+          <Link href="/#contact" className="hover:text-primary transition">
+            Liên lạc
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -55,20 +58,23 @@ const Header = () => {
       {isMenuOpen && (
         <div className="md:hidden border-t border-border bg-white">
           <div className="px-4 py-4 flex flex-col gap-4">
-            <a href="#intro" className="hover:text-primary transition">
+            <a href="/#intro" className="hover:text-primary transition">
               Giới Thiệu
             </a>
-            <a href="#about" className="hover:text-primary transition">
+            <a href="/#about" className="hover:text-primary transition">
               Về Cuộc Thi
             </a>
-            <a href="#rules" className="hover:text-primary transition">
+            <a href="/#rules" className="hover:text-primary transition">
               Thể Lệ
             </a>
-            <a href="#timeline" className="hover:text-primary transition">
+            <a href="/#timeline" className="hover:text-primary transition">
               Timeline
             </a>
-            <a href="#history" className="hover:text-primary transition">
+            <a href="/#history" className="hover:text-primary transition">
               Lịch Sử
+            </a>
+            <a href="/#contact" className="hover:text-primary transition">
+              Liên lạc
             </a>
           </div>
         </div>
