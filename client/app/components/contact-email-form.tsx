@@ -16,6 +16,7 @@ export function ContactEmailForm() {
     // Xử lý gửi form ở đây
 
     try {
+      console.log('start fetch');
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
@@ -23,6 +24,7 @@ export function ContactEmailForm() {
         },
         body: JSON.stringify({ registeringEmail: email, phoneNumber: phone }),
       });
+      console.log('fetch completed');
 
       if (!response.ok) {
         const errorBody = await response.json().catch(() => null);
