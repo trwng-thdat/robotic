@@ -161,10 +161,10 @@ export class EmailService {
     try {
       // await transporter.sendMail(options);
 
-      // this.googleSheetService.appendData(
-      //   form.registeringEmail,
-      //   form.phoneNumber,
-      // );
+      await this.googleSheetService.appendData(
+        form.registeringEmail,
+        form.phoneNumber,
+      );
 
       console.log('Email sent successfully');
       return { message: 'Request sent successfully' };
