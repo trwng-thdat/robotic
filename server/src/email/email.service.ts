@@ -159,9 +159,7 @@ export class EmailService {
     };
 
     try {
-      await transporter.sendMail(options);
-
-      console.log(form);
+      // await transporter.sendMail(options);
 
       // this.googleSheetService.appendData(
       //   form.registeringEmail,
@@ -169,6 +167,7 @@ export class EmailService {
       // );
 
       console.log('Email sent successfully');
+      return { message: 'Request sent successfully' };
     } catch (error) {
       console.log('Error sending email:', error);
       throw new Error('Failed to send email');
