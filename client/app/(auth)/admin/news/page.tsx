@@ -99,7 +99,7 @@ const page = () => {
 
         {isLoading ? (
           <div className="flex flex-col gap-4 mt-6">
-            {[1, 2, 3, 4].map((i) => (
+            {[1, 2, 3, 4].map(i => (
               <div
                 key={i}
                 className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl border bg-card text-card-foreground shadow opacity-70"
