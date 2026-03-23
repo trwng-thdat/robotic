@@ -173,7 +173,7 @@ export class EmailService {
     };
 
     try {
-      await Promise.race([transporter.sendMail(options), this.timeout(5000)]);
+      // await Promise.race([transporter.sendMail(options), this.timeout(5000)]);
 
       await Promise.race([
         this.googleSheetService.appendData(
