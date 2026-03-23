@@ -13,7 +13,7 @@ export class EmailService {
   emailTransporter() {
     const transporter = nodemailer.createTransport({
       host: 'smtp.gmail.com',
-      port: 587,
+      port: parseInt(process.env.EMAIL_PORT || '587'),
       secure: false,
       auth: {
         user:
