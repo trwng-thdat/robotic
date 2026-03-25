@@ -16,7 +16,13 @@ export class StageRulesService {
 
   findAll() {
     return this.prisma.stage_rules.findMany({
-      orderBy: { created_at: 'desc' },
+      orderBy: [{ stage: 'asc' }, { group: 'asc' }],
+    });
+  }
+
+  findByStageAndGroup(stage: string, group: string) {
+    return this.prisma.stage_rules.findFirst({
+      where: { stage, group },
     });
   }
 

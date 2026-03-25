@@ -28,14 +28,16 @@ const Page = () => {
         body: JSON.stringify({ email, password }),
       });
 
+      const data = await res.json();
+
       if (res.ok) {
-        toast.success('Login successful!');
+        toast.success('Đăng nhập thành công!');
         window.location.href = '/admin';
       } else {
-        toast.error('Login failed. Please try again.');
+        toast.error(data.message || 'Đăng nhập thất bại. Vui lòng thử lại.');
       }
     } catch (error) {
-      toast.error('Login failed. Please try again.');
+      toast.error('Lỗi kết nối. Vui lòng kiểm tra server.');
       console.error('Login error:', error);
     } finally {
       setIsSubmitting(false);
