@@ -1,9 +1,14 @@
-import { IsNotEmpty, IsString } from 'class-validator';
+import { IsNotEmpty, IsString, IsIn } from 'class-validator';
 
 export class CreateStageRuleDto {
   @IsNotEmpty()
   @IsString()
   stage: string;
+
+  @IsNotEmpty()
+  @IsString()
+  @IsIn(['A', 'B', 'C'])
+  group: string;
 
   @IsNotEmpty()
   @IsString()

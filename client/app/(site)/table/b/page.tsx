@@ -15,6 +15,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import Link from 'next/link';
+import { StageRulesDisplay } from '@/app/(site)/components/stage-rules-display';
 
 export default function TableBDetail() {
   return (
@@ -196,6 +197,8 @@ export default function TableBDetail() {
         </div>
       </section>
 
+      <StageRulesDisplay group="B" />
+
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <h2 className="text-3xl font-bold mb-8 text-center">
@@ -206,7 +209,7 @@ export default function TableBDetail() {
             <iframe
               src="/tableB.pdf"
               className="w-full h-full"
-              title="Table A Rules PDF"
+              title="Table B Rules PDF"
             />
           </div>
         </div>

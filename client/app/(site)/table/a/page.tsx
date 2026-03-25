@@ -15,6 +15,7 @@ import {
   Play,
 } from 'lucide-react';
 import Link from 'next/link';
+import { StageRulesDisplay } from '@/app/(site)/components/stage-rules-display';
 
 export default function TableADetail() {
   return (
@@ -181,6 +182,8 @@ export default function TableADetail() {
           </div>
         </div>
       </section>
+
+      <StageRulesDisplay group="A" />
 
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
