@@ -10,20 +10,22 @@ async function getToken() {
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const res = await fetch(`${API_BASE}/stage-rules/${params.id}`);
+  const { id } = await params;
+  const res = await fetch(`${API_BASE}/stage-rules/${id}`);
   return NextResponse.json(await res.json());
 }
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   const token = await getToken();
   const body = await request.json();
 
-  const res = await fetch(`${API_BASE}/stage-rules/${params.id}`, {
+  const res = await fetch(`${API_BASE}/stage-rules/${id}`, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',
@@ -37,11 +39,12 @@ export async function PATCH(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   const token = await getToken();
 
-  const res = await fetch(`${API_BASE}/stage-rules/${params.id}`, {
+  const res = await fetch(`${API_BASE}/stage-rules/${id}`, {
     method: 'DELETE',
     headers: { Authorization: token ? `Bearer ${token}` : '' },
   });
