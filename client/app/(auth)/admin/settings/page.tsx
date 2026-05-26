@@ -25,7 +25,7 @@ export default function SettingsPage() {
           <div className="mb-8">
             <h1 className="text-4xl font-bold mb-2">Cài Đặt</h1>
             <p className="text-muted-foreground">
-              Quản lý các cài đặt hệ thống của TECHBOT 2026
+              Quản lý các cài đặt hệ thống của ROBOCUS 2026
             </p>
           </div>
 
@@ -126,7 +126,7 @@ export default function SettingsPage() {
                 <div>
                   <Label className="text-sm font-semibold">Tên cuộc thi</Label>
                   <Input
-                    defaultValue="TECHBOT 2026"
+                    defaultValue="ROBOCUS 2026"
                     className="mt-2"
                     readOnly
                   />
@@ -163,7 +163,7 @@ export default function SettingsPage() {
                   <Label className="text-sm font-semibold">Email liên hệ</Label>
                   <Input
                     type="email"
-                    defaultValue="admin@techbot.com"
+                    defaultValue="admin@robocus.org"
                     className="mt-2"
                   />
                 </div>

@@ -56,13 +56,13 @@ export default function NewsPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
           <div className="text-center">
             <span className="text-sm font-bold text-primary uppercase tracking-wider">
-              TECHBOT NEWS
+              ROBOCUS NEWS
             </span>
             <h1 className="text-4xl md:text-5xl font-bold mt-4 mb-4 text-balance">
               TIN TỨC
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Cập nhật những tin tức mới nhất về cuộc thi TECHBOT
+              Cập nhật những tin tức mới nhất về cuộc thi ROBOCUS 2026
             </p>
           </div>
         </div>
@@ -100,13 +100,13 @@ export default function NewsPage() {
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center">
                             <div className="text-6xl font-black text-primary/30 group-hover:scale-110 transition-transform duration-300">
-                              T
+                              R
                             </div>
                           </div>
                         )}
                         <div className="absolute top-4 left-4">
                           <span className="px-3 py-1 bg-primary text-primary-foreground text-xs font-bold rounded-full shadow-sm">
-                            TECHBOT NEWS
+                            ROBOCUS NEWS
                           </span>
                         </div>
                       </div>

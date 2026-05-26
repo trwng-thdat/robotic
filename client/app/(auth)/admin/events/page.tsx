@@ -9,7 +9,7 @@ import { Search, Plus, Trash2, Edit2, Clock } from 'lucide-react';
 const events = [
   {
     id: 1,
-    name: 'Khởi động TECHBOT 2026',
+    name: 'Khởi động ROBOCUS 2026',
     date: '01/02/2026',
     time: '14:00',
     location: 'Sảnh chính',

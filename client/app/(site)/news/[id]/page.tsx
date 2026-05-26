@@ -109,7 +109,7 @@ export default async function NewsDetailPage({ params }: Props) {
             <div className="flex flex-wrap items-center gap-3 text-sm text-foreground/75">
               <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/80 px-3 py-1.5">
                 <User size={14} />
-                <span>Ban tổ chức TECHBOT</span>
+                <span>Ban tổ chức ROBOCUS</span>
               </div>
               <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/80 px-3 py-1.5">
                 <Calendar size={14} />

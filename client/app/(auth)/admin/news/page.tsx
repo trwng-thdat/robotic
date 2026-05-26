@@ -76,7 +76,7 @@ const page = () => {
       <main className="flex-1 md:ml-64 p-4 md:p-8">
         <h1 className="text-3xl font-bold ">Quản lý tin tức</h1>
         <p className="text-muted-foreground text-sm mt-3">
-          Tạo, chỉnh sửa và quản lý các bài viết tin tức cho trang web TECHBOT
+          Tạo, chỉnh sửa và quản lý các bài viết tin tức cho trang web ROBOCUS 2026
         </p>
 
         <div className="w-full flex mt-5 gap-3">
