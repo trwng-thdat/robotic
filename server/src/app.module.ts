@@ -15,6 +15,7 @@ import { EmailModule } from './email/email.module';
 import { ConfigModule } from '@nestjs/config';
 import { GoogleSheetService } from './google-sheet/google-sheet.service';
 import { GoogleSheetModule } from './google-sheet/google-sheet.module';
+import { AlbumModule } from './album/album.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { GoogleSheetModule } from './google-sheet/google-sheet.module';
     TimelinesModule,
     StageRulesModule,
     UploadModule,
+    AlbumModule,
     NewsModule,
     GoogleSheetModule,
   ],
