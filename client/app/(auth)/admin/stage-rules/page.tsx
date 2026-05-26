@@ -9,7 +9,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 interface StageRule {
   id: string;
-  stage: string;
   group: string;
   html_content: string;
   created_at: string;
@@ -127,7 +126,7 @@ export default function StageRulesPage() {
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-4">
                         <h3 className="font-bold text-xl text-slate-800 group-hover:text-primary transition-colors">
-                          {rule.stage}
+                          Luật Lệ Bảng {groupUpper}
                         </h3>
                         <span className={`px-3 py-1 rounded-full border text-xs font-bold ${badgeStyle}`}>
                           Bảng {groupUpper}

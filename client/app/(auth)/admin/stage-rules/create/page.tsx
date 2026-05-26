@@ -11,16 +11,11 @@ import TinyMCE from '@/app/components/news/TinyMCE';
 
 export default function CreateStageRulePage() {
   const router = useRouter();
-  const [stage, setStage] = useState('');
   const [group, setGroup] = useState('A');
   const [htmlContent, setHtmlContent] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async () => {
-    if (!stage.trim()) {
-      toast.error('Vui lòng nhập tên vòng');
-      return;
-    }
     if (!group) {
       toast.error('Vui lòng chọn bảng');
       return;
@@ -35,7 +30,7 @@ export default function CreateStageRulePage() {
       const res = await fetch('/api/stage-rules', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ stage, group, html_content: htmlContent }),
+        body: JSON.stringify({ group, html_content: htmlContent }),
       });
 
       const data = await res.json();
@@ -60,23 +55,10 @@ export default function CreateStageRulePage() {
           >
             <ArrowLeft className="w-6 h-6" />
           </Link>
-          <h1 className="text-3xl font-bold">Tạo Luật Lệ Giai Đoạn Mới</h1>
+          <h1 className="text-3xl font-bold">Tạo Luật Lệ Mới</h1>
         </div>
 
         <div className="max-w-2xl">
-          <Card className="p-6 mb-6">
-            <label className="block text-sm font-semibold mb-3">
-              Tên Vòng <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              value={stage}
-              onChange={e => setStage(e.target.value)}
-              placeholder="Vd: Vòng Loại, Bán Kết, Chung Kết..."
-              className="w-full border border-border rounded-md px-4 py-2.5 bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
-            />
-          </Card>
-
           <Card className="p-6 mb-6">
             <label className="block text-sm font-semibold mb-3">
               Bảng <span className="text-red-500">*</span>

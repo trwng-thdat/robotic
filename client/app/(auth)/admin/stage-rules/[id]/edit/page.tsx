@@ -11,7 +11,6 @@ import Link from 'next/link';
 
 interface StageRule {
   id: string;
-  stage: string;
   group: string;
   html_content: string;
 }
@@ -22,7 +21,6 @@ export default function EditStageRulePage() {
   const id = params.id as string;
 
   const [rule, setRule] = useState<StageRule | null>(null);
-  const [stage, setStage] = useState('');
   const [group, setGroup] = useState('A');
   const [htmlContent, setHtmlContent] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -34,7 +32,6 @@ export default function EditStageRulePage() {
         const res = await fetch(`/api/stage-rules/${id}`);
         const data = await res.json();
         setRule(data);
-        setStage(data.stage);
         setGroup(data.group || 'A');
         setHtmlContent(data.html_content);
       } catch (error) {
@@ -47,7 +44,7 @@ export default function EditStageRulePage() {
   }, [id]);
 
   const handleSubmit = async () => {
-    if (!stage.trim() || !htmlContent.trim()) {
+    if (!htmlContent.trim()) {
       toast.error('Vui lòng điền đầy đủ thông tin');
       return;
     }
@@ -57,7 +54,7 @@ export default function EditStageRulePage() {
       const res = await fetch(`/api/stage-rules/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ stage, group, html_content: htmlContent }),
+        body: JSON.stringify({ group, html_content: htmlContent }),
       });
 
       if (!res.ok) throw new Error('Cập nhật thất bại');
@@ -87,18 +84,6 @@ export default function EditStageRulePage() {
         </div>
 
         <div className="max-w-2xl">
-          <Card className="p-6 mb-6">
-            <label className="block text-sm font-semibold mb-3">
-              Tên Vòng <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              value={stage}
-              onChange={e => setStage(e.target.value)}
-              className="w-full border border-border rounded-md px-4 py-2.5 bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
-            />
-          </Card>
-
           <Card className="p-6 mb-6">
             <label className="block text-sm font-semibold mb-3">
               Bảng <span className="text-red-500">*</span>
