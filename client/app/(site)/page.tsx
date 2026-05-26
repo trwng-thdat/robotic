@@ -27,7 +27,7 @@ interface Time {
   description: string;
 }
 
-async function convertDate(date: Date) {
+function convertDate(date: Date) {
   const options: Intl.DateTimeFormatOptions = {
     year: 'numeric',
     month: 'long',
@@ -123,31 +123,36 @@ function TimelineClient({ timelines }: { timelines: Time[] }) {
   }
 
   return (
-    <div className="max-w-3xl mx-auto">
-      {timelines.map((item, i) => (
-        <div key={item.id || i} className="flex gap-6 group">
-          {/* Connector */}
-          <div className="flex flex-col items-center">
-            <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 ring-4 ring-primary/10 group-hover:ring-primary/30 transition-all duration-300">
-              {i + 1}
-            </div>
-            {i < timelines.length - 1 && (
-              <div className="w-0.5 flex-1 bg-gradient-to-b from-primary/50 to-primary/10 mt-2 mb-2" />
-            )}
-          </div>
+    <div className="relative max-w-3xl mx-auto px-4">
+      {/* Central line for desktop / Left line for mobile */}
+      <div className="absolute left-[24px] md:left-1/2 -translate-x-1/2 top-4 bottom-12 w-0.5 bg-gradient-to-b from-primary/50 via-primary/30 to-transparent" />
 
-          {/* Content */}
-          <div className="pb-8 flex-1">
-            <div className="inline-block text-xs font-bold text-primary uppercase tracking-widest mb-2 bg-primary/10 px-3 py-1 rounded-full">
-              {convertDate(new Date(item.date))}
+      <div className="space-y-12">
+        {timelines.map((item, i) => {
+          const isEven = i % 2 === 1;
+          const dateStr = convertDate(new Date(item.date));
+
+          return (
+            <div key={item.id || i} className="relative flex items-start group">
+              {/* Number circle (absolute in the center on desktop, relative on the left on mobile) */}
+              <div className="absolute left-1 md:left-1/2 md:-translate-x-1/2 top-0 w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm ring-4 ring-primary/10 group-hover:ring-primary/30 transition-all duration-300 z-10">
+                {i + 1}
+              </div>
+
+              {/* Content box */}
+              <div className={`w-full pl-14 md:pl-0 md:w-[calc(50%-28px)] ${isEven ? 'md:ml-auto md:text-left' : 'md:mr-auto md:text-right'}`}>
+                <div className="inline-block text-xs font-bold text-primary uppercase tracking-widest mb-2 bg-primary/10 px-3 py-1 rounded-full">
+                  {dateStr}
+                </div>
+                <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors duration-200">
+                  {item.title}
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{item.description}</p>
+              </div>
             </div>
-            <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors duration-200">
-              {item.title}
-            </h3>
-            <p className="text-slate-600 text-sm leading-relaxed">{item.description}</p>
-          </div>
-        </div>
-      ))}
+          );
+        })}
+      </div>
     </div>
   );
 }
