@@ -42,13 +42,13 @@ model news {
 
 model stage_rules {
   id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  stage        String
-  group        String   @default("A")
+  group        String   @default("A") @db.VarChar(1)
   html_content String
+  pdf_url      String?
   created_at   DateTime @default(now()) @db.Timestamptz(6)
   updated_at   DateTime @default(now()) @db.Timestamptz(6)
 
-  @@unique([stage, group], map: "idx_stage_group_unique")
+  @@unique([group], map: "idx_group_unique")
 }
 
 model photos {

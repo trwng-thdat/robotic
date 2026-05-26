@@ -29,13 +29,45 @@ export class UploadService {
   }
 
   async uploadImage(file: Express.Multer.File): Promise<string> {
+    return this.uploadFile(file, 'image');
+  }
+
+  async uploadPdf(file: Express.Multer.File): Promise<string> {
+    return this.uploadFile(file, 'pdf');
+  }
+
+  async deleteFileByPublicUrl(publicUrl?: string | null): Promise<void> {
+    if (!publicUrl) {
+      return;
+    }
+
+    const filePath = this.getStoragePathFromPublicUrl(publicUrl);
+    if (!filePath) {
+      this.logger.warn(`Cannot resolve storage path from URL: ${publicUrl}`);
+      return;
+    }
+
+    const { error } = await this.supabase.storage
+      .from(this.bucketName)
+      .remove([filePath]);
+
+    if (error) {
+      this.logger.warn(`Supabase delete error: ${error.message}`);
+    }
+  }
+
+  private async uploadFile(
+    file: Express.Multer.File,
+    kind: 'image' | 'pdf',
+  ): Promise<string> {
     try {
       const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
       const extension =
-        file.originalname.split('.').pop()?.toLowerCase() || 'jpg';
-      const filename = `${uniqueSuffix}.${extension}`;
+        file.originalname.split('.').pop()?.toLowerCase() ||
+        (kind === 'pdf' ? 'pdf' : 'jpg');
+      const filename = `${kind}s/${uniqueSuffix}.${extension}`;
 
-      const { data, error } = await this.supabase.storage
+      const { error } = await this.supabase.storage
         .from(this.bucketName)
         .upload(filename, file.buffer, {
           contentType: file.mimetype,
@@ -48,7 +80,7 @@ export class UploadService {
           error.stack,
         );
         throw new InternalServerErrorException(
-          'Failed to upload image to storage',
+          `Failed to upload ${kind} to storage`,
         );
       }
 
@@ -58,8 +90,27 @@ export class UploadService {
 
       return publicUrlData.publicUrl;
     } catch (error) {
-      this.logger.error(`Error uploading image: ${error.message}`, error.stack);
-      throw new InternalServerErrorException('Failed to upload image');
+      this.logger.error(
+        `Error uploading ${kind}: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException(`Failed to upload ${kind}`);
+    }
+  }
+
+  private getStoragePathFromPublicUrl(publicUrl: string): string | null {
+    try {
+      const url = new URL(publicUrl);
+      const marker = `/storage/v1/object/public/${this.bucketName}/`;
+      const markerIndex = url.pathname.indexOf(marker);
+
+      if (markerIndex === -1) {
+        return null;
+      }
+
+      return decodeURIComponent(url.pathname.slice(markerIndex + marker.length));
+    } catch {
+      return null;
     }
   }
 }
