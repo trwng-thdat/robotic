@@ -1,5 +1,23 @@
-import { ChevronDown, Calendar } from 'lucide-react';
+import {
+  Calendar,
+  ChevronDown,
+  Cog,
+  Lightbulb,
+  Rocket,
+  Cpu,
+  BrainCircuit,
+  GraduationCap,
+  Users,
+  Trophy,
+  Users2,
+  UserCheck,
+  Layers,
+  Milestone,
+  ArrowRight,
+} from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { AutoScrollAlbum } from '@/app/components/auto-scroll-album';
 import { ContactEmailForm } from '@/app/components/contact-email-form';
 
 interface Time {
@@ -47,7 +65,7 @@ async function getTimelines() {
 }
 
 /**
- * RulesCard Component - Client Component để handle click navigation
+ * RulesCard Component
  */
 function RulesCard({
   letter,
@@ -62,59 +80,71 @@ function RulesCard({
 }) {
   return (
     <Link href={path} className="group relative cursor-pointer block">
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-3xl opacity-0 group-hover:opacity-100 transition blur" />
-      <div className="relative bg-white p-8 rounded-3xl border-2 border-primary hover:shadow-xl transition">
-        <div className="text-6xl font-black text-primary/20 mb-4">{letter}</div>
-        <h3 className="text-2xl font-bold mb-3">{title}</h3>
-        <p className="text-slate-600 mb-6">{desc}</p>
-        <button className="text-primary font-semibold hover:text-primary/80 transition flex items-center gap-2">
-          Tìm hiểu thêm{' '}
-          <ChevronDown
-            size={18}
-            className="group-hover:translate-y-1 transition"
+      {/* Hover glow layer */}
+      <div className="absolute -inset-0.5 bg-gradient-to-br from-primary to-secondary rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm" />
+
+      <div className="relative bg-white p-8 rounded-2xl border-2 border-slate-200 group-hover:border-transparent group-hover:shadow-xl transition-all duration-300 h-full flex flex-col">
+        {/* Large letter watermark */}
+        <div className="gradient-text text-8xl font-black leading-none mb-4 select-none">
+          {letter}
+        </div>
+        <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors duration-200">
+          {title}
+        </h3>
+        <p className="text-slate-600 mb-6 flex-1">{desc}</p>
+        <div className="flex items-center gap-2 text-primary font-semibold text-sm">
+          Tìm hiểu thêm
+          <ArrowRight
+            size={16}
+            className="group-hover:translate-x-1 transition-transform duration-200"
           />
-        </button>
+        </div>
       </div>
     </Link>
   );
 }
 
 /**
- * TimelineClient Component - Client Component để handle interactivity
+ * TimelineClient Component
  */
 function TimelineClient({ timelines }: { timelines: Time[] }) {
   if (!timelines || timelines.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 max-w-3xl mx-auto">
-        <div className="text-center space-y-4 border-2 border-dashed border-slate-300 rounded-2xl p-8 md:p-12 bg-slate-50/50">
-          <Calendar className="w-16 h-16 text-slate-400 mx-auto" />
+        <div className="text-center space-y-4 border-2 border-dashed border-slate-200 rounded-2xl p-8 md:p-12 bg-slate-50">
+          <Calendar className="w-14 h-14 text-slate-300 mx-auto" />
           <p className="text-lg font-semibold text-slate-700">
-            Các mốc thời gian sự kiện đang được Ban Tổ Chức cập nhật
+            Các mốc thời gian đang được Ban Tổ Chức cập nhật
           </p>
-          <p className="text-slate-600">Vui lòng quay lại sau nhé!</p>
+          <p className="text-slate-500 text-sm">Vui lòng quay lại sau nhé!</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
+    <div className="max-w-3xl mx-auto">
       {timelines.map((item, i) => (
-        <div key={item.id || i} className="flex gap-6">
+        <div key={item.id || i} className="flex gap-6 group">
+          {/* Connector */}
           <div className="flex flex-col items-center">
-            <div className="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+            <div className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 ring-4 ring-primary/10 group-hover:ring-primary/30 transition-all duration-300">
               {i + 1}
             </div>
             {i < timelines.length - 1 && (
-              <div className="w-1 h-20 bg-gradient-to-b from-primary to-primary/20 mt-2" />
+              <div className="w-0.5 flex-1 bg-gradient-to-b from-primary/50 to-primary/10 mt-2 mb-2" />
             )}
           </div>
-          <div className="pb-8">
-            <div className="text-sm font-bold text-primary uppercase tracking-widest mb-1">
+
+          {/* Content */}
+          <div className="pb-8 flex-1">
+            <div className="inline-block text-xs font-bold text-primary uppercase tracking-widest mb-2 bg-primary/10 px-3 py-1 rounded-full">
               {convertDate(new Date(item.date))}
             </div>
-            <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-            <p className="text-slate-600">{item.description}</p>
+            <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors duration-200">
+              {item.title}
+            </h3>
+            <p className="text-slate-600 text-sm leading-relaxed">{item.description}</p>
           </div>
         </div>
       ))}
@@ -123,51 +153,99 @@ function TimelineClient({ timelines }: { timelines: Time[] }) {
 }
 
 /**
- * HomePage - Server Component
+ * HomePage — Server Component
  */
-
 export default async function Home() {
   const timelines = await getTimelines();
 
   return (
     <div className="bg-white text-foreground min-h-screen">
-      {/* Navigation */}
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-white to-slate-50 py-20 md:py-32">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-y-1/2" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl translate-y-1/2" />
+      {/* ─── HERO ────────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-white via-slate-50 to-blue-50/40 py-24 md:py-36">
+        {/* Background orbs */}
+        <div className="pointer-events-none absolute top-0 right-0 w-[520px] h-[520px] bg-primary/8 rounded-full blur-3xl -translate-y-1/3 translate-x-1/4 animate-glow-pulse" />
+        <div className="pointer-events-none absolute bottom-0 left-0 w-[400px] h-[400px] bg-secondary/6 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 animate-glow-pulse delay-300" />
 
         <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="inline-block">
-                <span className="text-sm font-bold text-primary uppercase tracking-wider">
-                  CUỘC THI ROBOTICS
-                </span>
+            {/* Left: Copy */}
+            <div className="space-y-7 animate-fade-up">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-bold uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                Cuộc Thi Robotics 2026
               </div>
-              <h1 className="text-5xl md:text-6xl font-bold text-balance leading-tight">
-                ROBOCUS <span className="text-primary">2026</span>
-              </h1>
-              <p className="text-xl text-slate-600">
-                Sáng tạo, Đổi mới, Chinh phục. Sân chơi công nghệ dành cho những
-                bạn đam mê robotics và trí tuệ nhân tạo.
+
+              <div>
+                <Image
+                  src="/images/robocus2026-logo-01.png"
+                  alt="ROBOCUS 2026"
+                  width={320}
+                  height={90}
+                  className="h-20 w-auto object-contain mb-4"
+                  priority
+                />
+                <h1 className="text-4xl md:text-6xl font-black leading-tight text-slate-900">
+                  Sáng Tạo &amp;{' '}
+                  <span className="gradient-text">Chinh Phục</span>
+                </h1>
+              </div>
+
+              <p className="text-lg text-slate-600 max-w-lg leading-relaxed">
+                Sân chơi công nghệ đỉnh cao dành cho những bạn trẻ đam mê robotics và trí tuệ nhân tạo. Cơ hội thể hiện tài năng — không giới hạn.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 pt-6">
-                <button className="px-8 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition text-center cursor-pointer">
+
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <a
+                  href="#contact"
+                  className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5 transition-all duration-200"
+                >
                   Đăng Ký Ngay
-                </button>
-                <button className="px-8 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary/5 transition text-center cursor-pointer">
+                  <ArrowRight size={17} className="group-hover:translate-x-0.5 transition-transform" />
+                </a>
+                <a
+                  href="#intro"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 border-2 border-primary/30 text-primary rounded-xl font-semibold hover:border-primary hover:bg-primary/5 transition-all duration-200"
+                >
                   Tìm Hiểu Thêm
-                </button>
+                </a>
               </div>
             </div>
 
-            <div className="relative h-96 md:h-full">
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 via-secondary/10 to-transparent rounded-3xl" />
-              <div className="relative flex items-center justify-center h-full">
-                <div className="text-6xl md:text-8xl font-black text-primary/20">
-                  🤖
+            {/* Right: Visual card */}
+            <div className="relative animate-slide-in delay-200 hidden md:block">
+              {/* Decorative floating cards */}
+              <div className="relative h-[420px]">
+                {/* Main glow blob */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-transparent to-secondary/10 rounded-3xl" />
+
+                {/* Floating stat cards */}
+                <div className="absolute top-8 left-8 bg-white rounded-2xl shadow-xl p-5 border border-slate-100 animate-float">
+                  <div className="text-3xl font-black gradient-text">3+</div>
+                  <div className="text-xs text-slate-500 mt-1 font-medium">Năm tổ chức</div>
+                </div>
+
+                <div className="absolute top-8 right-8 bg-white rounded-2xl shadow-xl p-5 border border-slate-100 animate-float delay-200">
+                  <div className="text-3xl font-black gradient-text">150+</div>
+                  <div className="text-xs text-slate-500 mt-1 font-medium">Thí sinh</div>
+                </div>
+
+                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-xl p-5 border border-slate-100 animate-float delay-400 min-w-[140px] text-center">
+                  <div className="text-3xl font-black gradient-text">50+</div>
+                  <div className="text-xs text-slate-500 mt-1 font-medium">Đội tham gia</div>
+                </div>
+
+                {/* Robot image center */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="relative w-36 h-36 transform -rotate-6 hover:rotate-0 hover:scale-110 transition-all duration-500 ease-out animate-float delay-100 drop-shadow-2xl">
+                    <Image
+                      src="/images/wedo.png"
+                      alt="Wedo Robot"
+                      fill
+                      className="object-contain"
+                      sizes="(max-width: 768px) 100vw, 144px"
+                      priority
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -175,134 +253,171 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Intro Section */}
-      <section id="intro" className="py-16 md:py-24 bg-white">
+      {/* ─── INTRO ───────────────────────────────────────────────── */}
+      <section id="intro" className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              ROBOCUS 2026
+          {/* Section label */}
+          <div className="text-center mb-14">
+            <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
+              Giới Thiệu
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-4">
+              ROBOCUS <span className="gradient-text">2026</span>
             </h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              Cuộc thi giải pháp sáng tạo Robot ROBOCUS là sân chơi dành cho học
-              sinh đam mê công nghệ, lập trình và robotics.
+            <p className="text-lg text-slate-500 max-w-2xl mx-auto">
+              Cuộc thi giải pháp sáng tạo Robot ROBOCUS — sân chơi dành cho học sinh đam mê công nghệ, lập trình và robotics.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mt-12">
+          <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                icon: '⚙️',
+                icon: Cog,
                 title: 'STEAM',
-                desc: 'Tiếp cận kiến thức Khoa học, Công nghệ, Kỹ thuật, Nghệ thuật và Toán học qua trải nghiệm thực hành.',
+                desc: 'Tiếp cận kiến thức Khoa học, Công nghệ, Kỹ thuật, Nghệ thuật và Toán học qua trải nghiệm thực hành lắp ráp và lập trình robot.',
+                color: 'text-blue-600',
+                bg: 'bg-blue-50',
               },
               {
-                icon: '💡',
+                icon: Lightbulb,
                 title: 'Sáng Tạo',
-                desc: 'Không ngừng đổi mới qua từng năm, mang đến sân chơi tri thức đầy thú vị và bứt phá.',
+                desc: 'Không ngừng đổi mới qua từng năm, mang đến sân chơi tri thức đầy thú vị, bất ngờ và bứt phá.',
+                color: 'text-amber-600',
+                bg: 'bg-amber-50',
               },
               {
-                icon: '🚀',
+                icon: Rocket,
                 title: 'Chinh Phục',
-                desc: 'Sân chơi bổ ích để các bạn thử sức, học hỏi và phát triển kỹ năng trong lĩnh vực robotics.',
+                desc: 'Sân chơi bổ ích để các bạn thử sức, học hỏi và phát triển kỹ năng trong lĩnh vực robotics và công nghệ.',
+                color: 'text-rose-600',
+                bg: 'bg-rose-50',
               },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="p-6 border border-border rounded-2xl hover:shadow-lg hover:border-primary transition"
-              >
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                <p className="text-slate-600">{item.desc}</p>
-              </div>
-            ))}
+            ].map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={i}
+                  className="group p-8 border border-slate-200 rounded-2xl hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300"
+                >
+                  <div className={`mb-5 inline-flex items-center justify-center w-12 h-12 rounded-2xl ${item.bg} ${item.color}`}>
+                    <Icon className="w-6 h-6" strokeWidth={1.75} />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors duration-200">{item.title}</h3>
+                  <p className="text-slate-500 leading-relaxed text-sm">{item.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-16 md:py-24 bg-slate-50">
+      {/* ─── ABOUT ───────────────────────────────────────────────── */}
+      <section id="about" className="py-20 md:py-28 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            {/* Left */}
             <div>
-              <h2 className="text-4xl font-bold mb-6">Về ROBOCUS 2026</h2>
-              <p className="text-lg text-slate-600 mb-6">
-                ROBOCUS 2026 là năm thứ 4 tổ chức cuộc thi với nhiều sự đổi mới
-                và sáng tạo. Chúng tôi mang đến sân chơi bổ ích, mở rộng quy mô
-                và nâng cao chất lượng cuộc thi.
+              <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
+                Về Cuộc Thi
+              </span>
+              <h2 className="text-4xl font-bold mt-5 mb-6">
+                Về <span className="gradient-text">ROBOCUS 2026</span>
+              </h2>
+              <p className="text-slate-600 mb-5 leading-relaxed">
+                ROBOCUS 2026 là năm thứ 4 tổ chức với nhiều sự đổi mới và sáng tạo. Chúng tôi mang đến sân chơi bổ ích, mở rộng quy mô và nâng cao chất lượng cuộc thi.
               </p>
-              <p className="text-lg text-slate-600 mb-6">
-                Với không khí sôi động, cạnh tranh nhưng tràn đầy tinh thần học
-                hỏi, ROBOCUS là nơi các bạn trẻ có thể:
+              <p className="text-slate-600 mb-7 leading-relaxed">
+                Với không khí sôi động, cạnh tranh nhưng tràn đầy tinh thần học hỏi, ROBOCUS là nơi các bạn trẻ có thể:
               </p>
               <ul className="space-y-3">
                 {[
-                  'Phát triển kỹ năng lập trình và robotics',
-                  'Học hỏi từ các chuyên gia trong lĩnh vực',
-                  'Kết nối với những bạn cùng đam mê',
-                  'Chinh phục những thử thách mới',
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="text-primary font-bold mt-1">✓</span>
-                    <span className="text-slate-700">{item}</span>
-                  </li>
-                ))}
+                  { text: 'Phát triển kỹ năng lập trình và robotics', icon: BrainCircuit },
+                  { text: 'Học hỏi từ các chuyên gia trong lĩnh vực', icon: GraduationCap },
+                  { text: 'Kết nối với những bạn cùng đam mê', icon: Users },
+                  { text: 'Chinh phục những thử thách mới', icon: Trophy },
+                ].map((item, i) => {
+                  const Icon = item.icon;
+                  return (
+                    <li
+                      key={i}
+                      className="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 hover:border-primary/40 hover:shadow-md transition-all duration-200 group"
+                    >
+                      <div className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-all duration-200">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <span className="text-slate-700 font-medium text-sm">{item.text}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
-            <div className="space-y-4">
-              <div className="bg-white p-8 rounded-2xl border border-border">
-                <div className="text-5xl font-bold text-primary mb-2">3</div>
-                <div className="text-slate-600">
-                  Năm hình thành và phát triển
-                </div>
-              </div>
-              <div className="bg-white p-8 rounded-2xl border border-border">
-                <div className="text-5xl font-bold text-primary mb-2">50+</div>
-                <div className="text-slate-600">Đội thi đấu tham gia</div>
-              </div>
-              <div className="bg-white p-8 rounded-2xl border border-border">
-                <div className="text-5xl font-bold text-primary mb-2">150+</div>
-                <div className="text-slate-600">Thí sinh tham gia</div>
-              </div>
-              <div className="bg-white p-8 rounded-2xl border border-border">
-                <div className="text-5xl font-bold text-primary mb-2">4</div>
-                <div className="text-slate-600">Hạng mục thi đấu</div>
-              </div>
+
+            {/* Right: Stat cards */}
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { number: '3+', label: 'Năm hình thành và phát triển', icon: Milestone },
+                { number: '50+', label: 'Đội thi đấu tham gia', icon: Users2 },
+                { number: '150+', label: 'Thí sinh tham gia', icon: UserCheck },
+                { number: '4', label: 'Hạng mục thi đấu', icon: Layers },
+              ].map((card, i) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={i}
+                    className="bg-white p-7 rounded-2xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 group"
+                  >
+                    <div className="flex justify-between items-start mb-4">
+                      <div className="gradient-text text-4xl md:text-5xl font-black tracking-tight">
+                        {card.number}
+                      </div>
+                      <div className="w-10 h-10 rounded-xl bg-primary/8 flex items-center justify-center text-primary/60 group-hover:bg-primary/15 group-hover:text-primary transition-all duration-200">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                    </div>
+                    <div className="text-sm font-medium text-slate-500 leading-snug">
+                      {card.label}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Rules Section */}
-      <section id="rules" className="py-16 md:py-24 bg-white">
+      {/* ─── RULES ───────────────────────────────────────────────── */}
+      <section id="rules" className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Thể Lệ Cuộc Thi
+          <div className="text-center mb-14">
+            <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
+              Thể Lệ
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-4">
+              Nội Dung <span className="gradient-text">Bảng Đấu</span>
             </h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              ROBOCUS 2026 chia thành 3 bảng đấu khác nhau phù hợp với trình độ
-              của các bạn.
+            <p className="text-lg text-slate-500 max-w-2xl mx-auto">
+              ROBOCUS 2026 chia thành 3 bảng đấu phù hợp với trình độ khác nhau của các bạn.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 mt-12">
+          <div className="grid md:grid-cols-3 gap-8">
             {[
               {
                 letter: 'A',
                 title: 'Bảng A',
-                desc: 'Dành cho những bạn mới bắt đầu, muốn khám phá thế giới robotics.',
+                desc: 'Dành cho những bạn mới bắt đầu, muốn khám phá thế giới robotics và lập trình robot lần đầu.',
                 path: '/table/a',
               },
               {
                 letter: 'B',
                 title: 'Bảng B',
-                desc: 'Dành cho thí sinh có kiến thức cơ bản về lập trình và robotics.',
+                desc: 'Dành cho thí sinh có kiến thức cơ bản về lập trình và robotics, muốn nâng cao kỹ năng.',
                 path: '/table/b',
               },
               {
                 letter: 'C',
                 title: 'Bảng C',
-                desc: 'Dành cho thí sinh có kinh nghiệm lập trình và robotics nâng cao.',
+                desc: 'Dành cho thí sinh có kinh nghiệm và kỹ năng nâng cao trong lập trình và robotics.',
                 path: '/table/c',
               },
             ].map((item, i) => (
@@ -318,110 +433,155 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Timeline Section */}
-      <section id="timeline" className="py-16 md:py-24 bg-slate-50">
+      {/* ─── TIMELINE ────────────────────────────────────────────── */}
+      <section id="timeline" className="py-20 md:py-28 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Timeline Cuộc Thi
+          <div className="text-center mb-14">
+            <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
+              Lịch Trình
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-4">
+              Timeline <span className="gradient-text">Cuộc Thi</span>
             </h2>
-            <p className="text-lg text-slate-600">
-              Lộ trình sự kiện chính của ROBOCUS 2026
-            </p>
+            <p className="text-lg text-slate-500">Lộ trình sự kiện chính của ROBOCUS 2026</p>
           </div>
 
           <TimelineClient timelines={timelines} />
         </div>
       </section>
 
-      {/* History Section */}
-      <section id="history" className="py-16 md:py-24 bg-white">
+      {/* ─── HISTORY ─────────────────────────────────────────────── */}
+      <section id="history" className="py-20 md:py-28 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Hành Trình ROBOCUS
-            </h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              Từ lần đầu tiên ra mắt đến nay, ROBOCUS đã trở thành sân chơi lớn
-              của cộng đồng robotics.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 mt-12">
-            {[
-              {
-                year: '2023',
-                title: 'ROBOCUS 2023',
-                desc: 'Điểm khởi đầu, không chỉ là một cuộc thi, mà là cánh cửa mở ra sân chơi sáng tạo cho những bạn trẻ đam mê robot. Hành trình ấy đã thắp lên ngọn lửa khám phá.',
-              },
-              {
-                year: '2024',
-                title: 'ROBOCUS 2024',
-                desc: 'Tiếp nối thành công, ROBOCUS 2024 đã mở rộng quy mô với các bảng đấu chuyên sâu hơn. Không khí sôi động, cạnh tranh nhưng tràn đầy tinh thần học hỏi.',
-              },
-              {
-                year: '2025',
-                title: 'ROBOCUS 2025',
-                desc: 'Năm thứ 3 với nhiều sự đổi mới và sáng tạo. Mang đến sân chơi bổ ích hơn với quy mô lớn hơn và chất lượng tốt hơn. Cũng là kỉ niệm 10 năm thành lập của CLB Robotics - IoT',
-              },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="bg-gradient-to-br from-slate-50 to-white p-8 rounded-2xl border border-border hover:shadow-lg transition"
-              >
-                <div className="text-sm font-bold text-primary uppercase tracking-wider mb-2">
-                  {item.year}
-                </div>
-                <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
-                <p className="text-slate-600">{item.desc}</p>
+          <div className="grid lg:grid-cols-12 gap-10 items-stretch">
+            {/* Left column */}
+            <div className="lg:col-span-5 space-y-10">
+              <div>
+                <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
+                  Hành Trình ROBOCUS
+                </span>
+                <h2 className="text-4xl md:text-5xl font-extrabold uppercase mt-5 text-slate-900 leading-tight">
+                  ROBOCUS Qua <br />
+                  <span className="gradient-text">Các Mùa</span>
+                </h2>
               </div>
-            ))}
+
+              <div className="space-y-5">
+                {[
+                  {
+                    title: 'Robocus 2023',
+                    desc: 'Điểm khởi đầu — cánh cửa mở ra sân chơi sáng tạo cho những bạn trẻ mang đam mê với robot. Hành trình ấy đã thắp lên ngọn lửa khám phá và hun đúc tinh thần chinh phục thử thách.',
+                  },
+                  {
+                    title: 'Robocus 2024',
+                    desc: 'Tiếp nối thành công với các bảng đấu chuyên sâu hơn về kỹ thuật và tư duy giải quyết vấn đề. Không khí sôi động và cạnh tranh nhưng tràn đầy tinh thần học hỏi.',
+                  },
+                  {
+                    title: 'Robocus 2025',
+                    desc: 'Kỷ niệm cột mốc 3 năm cùng dấu ấn 10 năm CLB Robotics–IoT. Số lượng đội thi kỷ lục, màn tranh tài mãn nhãn và quy chế thi đấu chuyên nghiệp.',
+                  },
+                ].map((item, i) => (
+                  <div
+                    key={i}
+                    className="flex gap-4 items-start rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md transition-all duration-300 group"
+                  >
+                    <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 border border-primary/20 bg-primary/8 rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-all duration-200">
+                      <Cpu className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-slate-900 mb-1.5 group-hover:text-primary transition-colors duration-200">
+                        {item.title}
+                      </h3>
+                      <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right column: album */}
+            <div className="lg:col-span-7 flex flex-col relative">
+              <div className="flex justify-between items-center mb-5">
+                <span className="text-xs font-bold text-primary uppercase tracking-widest">
+                  Album Ảnh
+                </span>
+                <span className="text-xs text-primary font-semibold bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+                  Sắp có hình ảnh
+                </span>
+              </div>
+              <div className="relative flex-1 min-h-0">
+                <div className="absolute inset-0">
+                  <AutoScrollAlbum />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Organizations Section */}
-      <section className="py-16 md:py-24 bg-slate-50">
+      {/* ─── ORGANIZERS ──────────────────────────────────────────── */}
+      <section className="py-20 md:py-28 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Đơn Vị Tổ Chức
+          <div className="text-center mb-14">
+            <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
+              Đơn Vị
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold mt-4">
+              Đơn Vị <span className="gradient-text">Tổ Chức</span>
             </h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {[
-              {
-                org: 'CLB Robotics - IoT',
-                desc: 'Là lực lượng nòng cốt đứng sau cuộc thi ROBOCUS, tập hợp những sinh viên đam mê công nghệ, sáng tạo và nghiên cứu trong các lĩnh vực robot, lập trình, và Internet vạn vật.',
-              },
-              {
-                org: 'Trung Tâm Đào Tạo Quốc Tế ITEC',
-                desc: 'Đơn vị đồng hành hỗ trợ kỹ thuật và chuyên môn, tạo cầu nối giữa sinh viên và môi trường công nghệ toàn cầu thông qua các chương trình đào tạo.',
-              },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="bg-white p-8 rounded-2xl border border-border hover:shadow-lg hover:border-primary transition"
-              >
-                <h3 className="text-2xl font-bold mb-3 text-primary">
-                  {item.org}
-                </h3>
-                <p className="text-slate-600 leading-relaxed">{item.desc}</p>
+            {/* CLB Robotics */}
+            <div className="group bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300">
+              <div className="h-14 mb-6">
+                <Image
+                  src="/images/robotics-iot-club-hcmus-logo-new-from-T8-2024-1080x340-01.png"
+                  alt="CLB Robotics IoT HCMUS"
+                  width={240}
+                  height={56}
+                  className="h-full w-auto object-contain"
+                />
               </div>
-            ))}
+              <h3 className="text-xl font-bold mb-3 text-primary group-hover:underline decoration-primary/40">
+                CLB Robotics – IoT
+              </h3>
+              <p className="text-slate-500 leading-relaxed text-sm">
+                Là lực lượng nòng cốt đứng sau cuộc thi ROBOCUS, tập hợp những sinh viên đam mê công nghệ, sáng tạo và nghiên cứu trong các lĩnh vực robot, lập trình và Internet vạn vật.
+              </p>
+            </div>
+
+            {/* ITEC */}
+            <div className="group bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300">
+              <div className="h-14 mb-6 flex items-center">
+                <div className="text-2xl font-black text-slate-700">ITEC</div>
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-primary group-hover:underline decoration-primary/40">
+                Trung Tâm Đào Tạo Quốc Tế ITEC
+              </h3>
+              <p className="text-slate-500 leading-relaxed text-sm">
+                Đơn vị đồng hành hỗ trợ kỹ thuật và chuyên môn, tạo cầu nối giữa sinh viên và môi trường công nghệ toàn cầu qua các chương trình đào tạo và hợp tác quốc tế.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-16 md:py-24 bg-primary text-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Liên Hệ Với Chúng Tôi
+      {/* ─── CONTACT ─────────────────────────────────────────────── */}
+      <section id="contact" className="relative py-20 md:py-28 overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-blue-700 text-white">
+        {/* Decorative blobs */}
+        <div className="pointer-events-none absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-secondary/10 rounded-full blur-3xl" />
+
+        <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10 text-center">
+          <span className="text-xs font-bold uppercase tracking-widest bg-white/15 px-4 py-1.5 rounded-full">
+            Liên Hệ
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold mt-6 mb-4">
+            Tham Gia <span className="text-white/80">ROBOCUS 2026</span>
           </h2>
-          <p className="text-lg opacity-90 max-w-2xl mx-auto mb-12">
-            Để lại email để nhận thông tin mới nhất từ ROBOCUS 2026.
+          <p className="text-lg text-white/80 max-w-2xl mx-auto mb-12">
+            Để lại thông tin để nhận thông báo mới nhất về ngày đăng ký và lịch thi đấu.
           </p>
 
           <ContactEmailForm />

@@ -15,8 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Robotic Hcmus',
-  description: 'Stem laboratory at HCMUS',
+  title: 'ROBOCUS 2026 — Cuộc Thi Robotics HCMUS',
+  description:
+    'ROBOCUS là cuộc thi giải pháp sáng tạo Robot dành cho học sinh đam mê công nghệ và robotics, do CLB Robotics – IoT Trường ĐH Khoa học Tự nhiên ĐHQG-HCM tổ chức.',
 };
 
 const roboto = Roboto({
@@ -32,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="vi">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased ${roboto.className}`}
       >

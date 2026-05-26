@@ -13,18 +13,13 @@ export function ContactEmailForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    // Xử lý gửi form ở đây
 
     try {
-      console.log('start fetch');
       const response = await fetch('/api/request', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ registeringEmail: email, phoneNumber: phone }),
       });
-      console.log('fetch completed');
 
       if (!response.ok) {
         const errorBody = await response.json().catch(() => null);
@@ -43,51 +38,68 @@ export function ContactEmailForm() {
       setIsLoading(false);
     }
   };
+
   return (
-    <div className="max-w-xl mx-auto rounded-2xl border border-white/30 bg-white/10 p-6 md:p-8 backdrop-blur">
-      <div className="space-y-3 mb-3">
-        <label
-          htmlFor="contact-email"
-          className="block text-left text-sm font-semibold"
-        >
-          Email của bạn
-        </label>
-        <Input
-          id="contact-email"
-          type="email"
-          placeholder="example@email.com"
-          className="h-11 bg-white text-slate-900 placeholder:text-slate-500 border-white"
-          value={email}
-          onChange={e => setEmail(e.target.value)}
-        />
-      </div>
+    <form
+      onSubmit={handleSubmit}
+      className="max-w-xl mx-auto rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm p-6 md:p-8 text-left"
+    >
+      <div className="space-y-5">
+        {/* Email field */}
+        <div>
+          <label
+            htmlFor="contact-email"
+            className="block text-sm font-semibold text-white/90 mb-2"
+          >
+            Email của bạn
+          </label>
+          <Input
+            id="contact-email"
+            type="email"
+            placeholder="example@email.com"
+            required
+            className="h-11 bg-white text-slate-900 placeholder:text-slate-400 border-transparent focus-visible:ring-white/50"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+          />
+        </div>
 
-      <div className="space-y-3 mb-4">
-        <label
-          htmlFor="contact-phone"
-          className="block text-left text-sm font-semibold"
-        >
-          Số điện thoại
-        </label>
-        <Input
-          id="contact-phone"
-          type="tel"
-          placeholder="09xxxxxxxx"
-          className="h-11 bg-white text-slate-900 placeholder:text-slate-500 border-white"
-          value={phone}
-          onChange={e => setPhone(e.target.value)}
-        />
-      </div>
+        {/* Phone field */}
+        <div>
+          <label
+            htmlFor="contact-phone"
+            className="block text-sm font-semibold text-white/90 mb-2"
+          >
+            Số điện thoại
+          </label>
+          <Input
+            id="contact-phone"
+            type="tel"
+            placeholder="09xxxxxxxx"
+            className="h-11 bg-white text-slate-900 placeholder:text-slate-400 border-transparent focus-visible:ring-white/50"
+            value={phone}
+            onChange={e => setPhone(e.target.value)}
+          />
+        </div>
 
-      <div className="flex justify-end">
         <Button
-          type="button"
-          className="h-11 bg-white text-primary hover:bg-slate-100 px-6"
-          onClick={handleSubmit}
+          type="submit"
+          disabled={isLoading}
+          className="w-full h-11 bg-white text-primary font-semibold hover:bg-slate-50 hover:shadow-md transition-all duration-200 disabled:opacity-60"
         >
-          {isLoading ? 'Đang gửi...' : 'Gửi'}
+          {isLoading ? (
+            <span className="flex items-center gap-2">
+              <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+              </svg>
+              Đang gửi...
+            </span>
+          ) : (
+            'Đăng Ký Nhận Thông Tin'
+          )}
         </Button>
       </div>
-    </div>
+    </form>
   );
 }
