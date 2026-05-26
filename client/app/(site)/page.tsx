@@ -511,7 +511,7 @@ export default async function Home() {
                   Album Ảnh
                 </span>
                 <span className="text-xs text-primary font-semibold bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
-                  Sắp có hình ảnh
+                  Hình ảnh ROBOCUS
                 </span>
               </div>
               <div className="relative flex-1 min-h-0">

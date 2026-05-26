@@ -1,101 +1,169 @@
 'use client';
 
-import { Image as ImageIcon } from 'lucide-react';
+import { Image as ImageIcon, Loader2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 
-/* ─── Types ────────────────────────────────────────────── */
-type CardInfo = { label: string; year: string; h: string };
+interface Photo {
+  id: string;
+  url: string;
+}
 
-/* ─── Column data (varying heights = masonry feel, scaled down for smaller frame) ─────── */
-const COL1: CardInfo[] = [
-  { label: 'Khai mạc',       year: '2023', h: 'h-44' },
-  { label: 'Chung kết',      year: '2023', h: 'h-24' },
-  { label: 'Trao giải',      year: '2024', h: 'h-32' },
-  { label: 'Kỷ niệm 10 năm', year: '2025', h: 'h-48' },
-  { label: 'Bế mạc',         year: '2025', h: 'h-28' },
+type AlbumItem = Photo & { h: string };
+
+const HEIGHTS = [
+  'h-44',
+  'h-28',
+  'h-36',
+  'h-52',
+  'h-32',
+  'h-48',
+  'h-40',
+  'h-24',
+  'h-56',
 ];
 
-const COL2: CardInfo[] = [
-  { label: 'Thi đấu bảng A', year: '2023', h: 'h-28' },
-  { label: 'Sân đấu bảng B', year: '2024', h: 'h-48' },
-  { label: 'Đội thi',        year: '2024', h: 'h-32' },
-  { label: 'Robot 2025',     year: '2025', h: 'h-24' },
-  { label: 'Đêm Gala',       year: '2025', h: 'h-40' },
-];
-
-const COL3: CardInfo[] = [
-  { label: 'Lễ khai mạc',    year: '2023', h: 'h-32' },
-  { label: 'Vòng loại',      year: '2024', h: 'h-24' },
-  { label: 'Vòng chung kết', year: '2024', h: 'h-52' },
-  { label: 'Tổng kết',       year: '2025', h: 'h-32' },
-  { label: 'Ban tổ chức',    year: '2025', h: 'h-28' },
-];
-
-/* ─── Single card ───────────────────────────────────────── */
-function AlbumCard({ item }: { item: CardInfo }) {
+function AlbumCard({ item }: { item: AlbumItem }) {
   return (
     <div
-      className={`group relative bg-white border border-slate-200 rounded-2xl ${item.h} w-full overflow-hidden flex flex-col items-center justify-center p-3 shadow-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md`}
+      className={`group relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md ${item.h}`}
     >
-      {/* Hover overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-      {/* Year pill */}
-      <span className="absolute top-2.5 right-2.5 bg-primary/10 text-primary text-[9px] font-bold px-2 py-0.5 rounded-full border border-primary/15 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-        {item.year}
-      </span>
-
-      <div className="relative z-10 flex flex-col items-center gap-2 text-center">
-        <div className="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary/15 group-hover:text-primary transition-all duration-300">
-          <ImageIcon className="w-5 h-5" aria-hidden="true" />
-        </div>
-        <span className="text-[10px] font-semibold text-slate-500 group-hover:text-slate-800 transition-colors duration-200 leading-tight">
-          {item.label}
-        </span>
-        <span className="text-[9px] text-primary/50 group-hover:text-primary font-mono tracking-wider transition-colors duration-200">
-          Mùa {item.year}
-        </span>
-      </div>
+      <img
+        src={item.url}
+        alt="Robocus album"
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        loading="lazy"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
     </div>
   );
 }
 
-/* ─── One scrolling column ──────────────────────────────── */
+function EmptyCard({ className = 'h-36' }: { className?: string }) {
+  return (
+    <div
+      className={`flex w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-200 bg-white text-slate-400 ${className}`}
+    >
+      <ImageIcon className="h-6 w-6" />
+      <span className="text-[10px] font-semibold">Đang cập nhật</span>
+    </div>
+  );
+}
+
 function ScrollColumn({
   items,
   delay,
-  duration = '28s',
+  duration,
 }: {
-  items: CardInfo[];
+  items: AlbumItem[];
   delay: string;
-  duration?: string;
+  duration: string;
 }) {
-  // Duplicate content so the -50% translate creates a seamless loop
   const doubled = [...items, ...items];
 
   return (
-    <div className="flex-1 min-w-0 overflow-hidden">
+    <div className="min-w-0 flex-1 overflow-hidden">
       <div
         className="flex flex-col gap-3 animate-scroll-up"
         style={{ animationDelay: delay, animationDuration: duration }}
       >
-        {doubled.map((item, i) => (
-          <AlbumCard key={`${item.label}-${i}`} item={item} />
+        {doubled.map((item, index) => (
+          <AlbumCard key={`${item.id}-${index}`} item={item} />
         ))}
       </div>
     </div>
   );
 }
 
-/* ─── Main export ───────────────────────────────────────── */
-export function AutoScrollAlbum() {
+function LoadingAlbum() {
   return (
-    <div className="flex gap-3 h-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-50/60 p-3">
-      {/* Col 1: normal speed */}
-      <ScrollColumn items={COL1} delay="0s"    duration="30s" />
-      {/* Col 2: slightly offset so it starts mid-way (stagger) */}
-      <ScrollColumn items={COL2} delay="-12s"  duration="26s" />
-      {/* Col 3: different offset again */}
-      <ScrollColumn items={COL3} delay="-6s"   duration="32s" />
+    <div className="flex h-full items-center justify-center rounded-3xl border border-slate-200 bg-slate-50/60 p-3">
+      <div className="flex items-center gap-2 text-sm font-medium text-slate-500">
+        <Loader2 className="h-4 w-4 animate-spin text-primary" />
+        Đang tải album
+      </div>
+    </div>
+  );
+}
+
+export function AutoScrollAlbum() {
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const getPhotos = async () => {
+      try {
+        const res = await fetch('/api/album');
+        const data = await res.json();
+
+        if (data.success && Array.isArray(data.data)) {
+          setPhotos(data.data);
+        }
+      } catch (error) {
+        console.error('Failed to load album photos:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    getPhotos();
+  }, []);
+
+  const columns = useMemo(() => {
+    const items = photos.map((photo, index) => ({
+      ...photo,
+      h: HEIGHTS[index % HEIGHTS.length],
+    }));
+
+    return [
+      items.filter((_, index) => index % 3 === 0),
+      items.filter((_, index) => index % 3 === 1),
+      items.filter((_, index) => index % 3 === 2),
+    ];
+  }, [photos]);
+
+  if (isLoading) {
+    return <LoadingAlbum />;
+  }
+
+  if (!photos.length) {
+    return (
+      <div className="flex h-full gap-3 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50/60 p-3">
+        <div className="flex-1 space-y-3">
+          <EmptyCard className="h-44" />
+          <EmptyCard className="h-28" />
+          <EmptyCard className="h-36" />
+        </div>
+        <div className="flex-1 space-y-3">
+          <EmptyCard className="h-32" />
+          <EmptyCard className="h-48" />
+          <EmptyCard className="h-24" />
+        </div>
+        <div className="flex-1 space-y-3">
+          <EmptyCard className="h-28" />
+          <EmptyCard className="h-40" />
+          <EmptyCard className="h-36" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-full gap-3 overflow-hidden rounded-3xl border border-slate-200 bg-slate-50/60 p-3">
+      <ScrollColumn
+        items={columns[0].length ? columns[0] : columns[1]}
+        delay="0s"
+        duration="30s"
+      />
+      <ScrollColumn
+        items={columns[1].length ? columns[1] : columns[0]}
+        delay="-12s"
+        duration="26s"
+      />
+      <ScrollColumn
+        items={columns[2].length ? columns[2] : columns[0]}
+        delay="-6s"
+        duration="32s"
+      />
     </div>
   );
 }

@@ -15,7 +15,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import Link from 'next/link';
-import { StageRulesDisplay } from '@/app/(site)/components/stage-rules-display';
+
 
 export default function TableBDetail() {
   return (
@@ -197,7 +197,7 @@ export default function TableBDetail() {
         </div>
       </section>
 
-      <StageRulesDisplay group="B" />
+
 
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6">

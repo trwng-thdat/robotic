@@ -115,9 +115,6 @@ export default async function NewsDetailPage({ params }: Props) {
                 <Calendar size={14} />
                 <span>{createdAtText}</span>
               </div>
-              <div className="inline-flex items-center rounded-full border border-border/70 bg-background/80 px-3 py-1.5 font-medium">
-                {readTime}
-              </div>
             </div>
           </div>
         </div>

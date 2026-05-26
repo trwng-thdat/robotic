@@ -16,7 +16,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import Link from 'next/link';
-import { StageRulesDisplay } from '@/app/(site)/components/stage-rules-display';
+
 
 export default function TableCDetail() {
   const [expandedSection, setExpandedSection] = useState<number | null>(0);
@@ -231,7 +231,7 @@ export default function TableCDetail() {
         </div>
       </section>
 
-      <StageRulesDisplay group="C" />
+
 
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
