@@ -3,17 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  BarChart3,
-  Users,
   Calendar,
-  Trophy,
-  Settings,
   LogOut,
   Menu,
   Newspaper,
   TableOfContents,
+  Images,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import Image from 'next/image';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -24,12 +22,8 @@ export function AdminSidebar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
-    // { href: '/admin', label: 'Dashboard', icon: BarChart3 },
-    // { href: '/admin/participants', label: 'Thí Sinh', icon: Users },
-    // { href: '/admin/teams', label: 'Đội Thi', icon: Trophy },
-    // { href: '/admin/events', label: 'Sự Kiện', icon: Calendar },
-    // { href: '/admin/settings', label: 'Cài Đặt', icon: Settings },
     { href: '/admin/news', label: 'Tin Tức', icon: Newspaper },
+    { href: '/admin/album', label: 'Album', icon: Images },
     { href: '/admin/timeline', label: 'Timeline', icon: Calendar },
     { href: '/admin/stage-rules', label: 'Luật Lệ', icon: TableOfContents },
   ];
@@ -54,13 +48,22 @@ export function AdminSidebar() {
       </button>
 
       <aside
-        className={`fixed left-0 top-0 h-screen w-64 bg-card border-r border-border transition-transform duration-300 md:translate-x-0 ${
+        className={`fixed left-0 top-0 h-screen w-64 bg-card border-r border-border transition-transform duration-300 md:translate-x-0 z-40 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="p-6 border-b border-border">
-          <h1 className="text-2xl font-bold text-primary">TECHBOT</h1>
-          <p className="text-sm text-muted-foreground">Admin 2026</p>
+        <div className="p-6 border-b border-border flex flex-col gap-2">
+          <Image
+            src="/images/robocus2026-logo-01.png"
+            alt="ROBOCUS 2026"
+            width={160}
+            height={45}
+            className="h-10 w-auto object-contain"
+            priority
+          />
+          <p className="text-xs text-muted-foreground font-semibold uppercase tracking-widest pl-1 mt-1">
+            Admin 2026
+          </p>
         </div>
 
         <nav className="p-4 space-y-2">
@@ -72,9 +75,9 @@ export function AdminSidebar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 ${
                   active
-                    ? 'bg-primary text-primary-foreground'
+                    ? 'bg-primary text-white shadow-md shadow-primary/20'
                     : 'text-foreground hover:bg-muted'
                 }`}
               >
@@ -88,7 +91,7 @@ export function AdminSidebar() {
         <div className="absolute bottom-4 left-4 right-4">
           <Button
             variant="outline"
-            className="w-full gap-2 bg-transparent"
+            className="w-full gap-2 bg-transparent text-slate-700 border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-colors"
             onClick={handleLogout}
           >
             <LogOut className="w-4 h-4" />
@@ -99,7 +102,7 @@ export function AdminSidebar() {
 
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          className="fixed inset-0 bg-black/50 z-30 md:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}
