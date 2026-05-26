@@ -50,3 +50,8 @@ model stage_rules {
 
   @@unique([stage, group], map: "idx_stage_group_unique")
 }
+
+model photos {
+  id  String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  url String
+}
