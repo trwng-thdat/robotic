@@ -40,18 +40,14 @@ model news {
   updated_at    DateTime @default(now()) @db.Timestamptz(6)
 }
 
-model stage_rules {
-  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  group        String   @default("A") @db.VarChar(1)
-  html_content String
-  pdf_url      String?
-  created_at   DateTime @default(now()) @db.Timestamptz(6)
-  updated_at   DateTime @default(now()) @db.Timestamptz(6)
-
-  @@unique([group], map: "idx_group_unique")
-}
-
 model photos {
   id  String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   url String
+}
+
+model tables {
+  id      String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name    String  @db.VarChar(1)
+  html    String
+  pdf_url String?
 }
