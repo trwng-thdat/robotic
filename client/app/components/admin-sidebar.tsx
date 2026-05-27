@@ -1,7 +1,15 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Calendar, Images, LogOut, Menu, Newspaper, Table2 } from 'lucide-react';
+import {
+  Calendar,
+  ClipboardList,
+  Images,
+  LogOut,
+  Menu,
+  Newspaper,
+  Table2,
+} from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -17,6 +25,7 @@ export function AdminSidebar() {
     { href: '/admin/album', label: 'Album', icon: Images },
     { href: '/admin/timeline', label: 'Timeline', icon: Calendar },
     { href: '/admin/tables', label: 'Tables', icon: Table2 },
+    { href: '/admin/register', label: 'Requests', icon: ClipboardList },
   ];
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);

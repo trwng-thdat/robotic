@@ -16,6 +16,7 @@ import { ConfigModule } from '@nestjs/config';
 import { GoogleSheetService } from './google-sheet/google-sheet.service';
 import { GoogleSheetModule } from './google-sheet/google-sheet.module';
 import { AlbumModule } from './album/album.module';
+import { RegisterModule } from './register/register.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { AlbumModule } from './album/album.module';
     UploadModule,
     AlbumModule,
     NewsModule,
+    RegisterModule,
     GoogleSheetModule,
   ],
   controllers: [AppController],
