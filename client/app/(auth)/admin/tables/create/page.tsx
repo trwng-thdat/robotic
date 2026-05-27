@@ -42,8 +42,8 @@ export default function CreateTablePage() {
   const handleSubmit = async () => {
     const normalizedName = name.trim().toUpperCase();
 
-    if (!/^[A-Z]$/.test(normalizedName)) {
-      toast.error('Name must be one letter');
+    if (!['A', 'B', 'C'].includes(normalizedName)) {
+      toast.error('Bảng phải là A, B hoặc C');
       return;
     }
 
@@ -108,18 +108,20 @@ export default function CreateTablePage() {
             <div className="space-y-6">
               <Card className="p-5">
                 <label className="text-sm font-semibold" htmlFor="table-name">
-                  Name
+                  Bảng
                 </label>
-                <input
+                <select
                   id="table-name"
                   value={name}
-                  maxLength={1}
                   onChange={event => setName(event.target.value)}
-                  className="mt-3 h-11 w-full rounded-md border bg-background px-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  placeholder="A"
-                />
+                  className="mt-3 h-11 w-full rounded-md border bg-background px-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer"
+                >
+                  <option value="A">Bảng A</option>
+                  <option value="B">Bảng B</option>
+                  <option value="C">Bảng C</option>
+                </select>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  One letter only. Uppercase and lowercase are treated the same.
+                  Chọn bảng đấu: A, B hoặc C.
                 </p>
               </Card>
 

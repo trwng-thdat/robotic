@@ -3,7 +3,7 @@
 import { AdminSidebar } from '@/app/components/admin-sidebar';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { FileText, Plus, Trash2 } from 'lucide-react';
+import { Edit2, FileText, Plus, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
@@ -128,15 +128,22 @@ export default function TablesPage() {
                       )}
                     </div>
                   </div>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon"
-                    disabled={deletingId === table.id}
-                    onClick={() => handleDelete(table.id)}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button asChild type="button" variant="outline" size="icon">
+                      <Link href={`/admin/tables/${table.id}/edit`}>
+                        <Edit2 className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      disabled={deletingId === table.id}
+                      onClick={() => handleDelete(table.id)}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </div>
 
                 <div

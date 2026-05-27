@@ -58,6 +58,32 @@ export class TablesController {
     return this.tablesService.update(id, updateTableDto);
   }
 
+  @Post(':id/pdf')
+  @UseGuards(AuthGuard)
+  @UseInterceptors(FileInterceptor('pdf'))
+  uploadPdf(
+    @Param('id') id: string,
+    @Body() updateTableDto: UpdateTableDto,
+    @UploadedFile(
+      new ParseFilePipe({
+        validators: [
+          new MaxFileSizeValidator({ maxSize: 50 * 1024 * 1024 }),
+        ],
+      }),
+    )
+    file: Express.Multer.File,
+  ) {
+    this.validatePdf(file);
+
+    return this.tablesService.uploadPdf(id, updateTableDto, file);
+  }
+
+  @Delete(':id/pdf')
+  @UseGuards(AuthGuard)
+  removePdf(@Param('id') id: string) {
+    return this.tablesService.removePdf(id);
+  }
+
   @Delete(':id')
   @UseGuards(AuthGuard)
   remove(@Param('id') id: string) {

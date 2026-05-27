@@ -34,7 +34,7 @@ const TinyMCE = ({ newsItem, onChange }: Props) => {
       <Editor
         tinymceScriptSrc="/tinymce/tinymce.min.js"
         licenseKey="gpl"
-        initialValue=""
+        initialValue={newsItem?.html_content || ''}
         onInit={(_evt, editor) => (editorRef.current = editor)}
         onEditorChange={content => onChange?.(content)}
         init={{

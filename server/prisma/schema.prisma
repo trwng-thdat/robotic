@@ -47,7 +47,7 @@ model photos {
 
 model tables {
   id      String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name    String  @db.VarChar(1)
+  name    String  @unique @db.VarChar(1)
   html    String
   pdf_url String?
 }
