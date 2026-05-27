@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString, Length, Matches } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, Length, Matches } from 'class-validator';
 
 export class CreateTableDto {
   @IsNotEmpty()
@@ -7,7 +7,7 @@ export class CreateTableDto {
   @Matches(/^[a-z]$/i, { message: 'name must be one letter' })
   name: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
-  html: string;
+  html?: string;
 }

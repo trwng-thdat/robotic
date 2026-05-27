@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ChevronDown,
   Trophy,
@@ -17,7 +17,39 @@ import {
 import Link from 'next/link';
 
 
+const isHtmlEmpty = (html: string | null | undefined) => {
+  if (!html) return true;
+  const trimmed = html.trim();
+  return (
+    trimmed === '' ||
+    trimmed === '<p></p>' ||
+    trimmed === '<p><br></p>' ||
+    trimmed === '<p>&nbsp;</p>'
+  );
+};
+
 export default function TableBDetail() {
+  const [table, setTable] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    async function fetchTable() {
+      try {
+        const res = await fetch('/api/tables/name/b');
+        if (res.ok) {
+          const result = await res.json();
+          if (result) {
+            setTable(result);
+          }
+        }
+      } catch (error) {
+        console.error('Failed to fetch table B:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchTable();
+  }, []);
   return (
     <div className="bg-white text-foreground min-h-screen">
       {/* Hero Section */}
@@ -205,12 +237,27 @@ export default function TableBDetail() {
             Thể Lệ Chi Tiết
           </h2>
 
-          <div className="w-full h-[80vh] rounded-2xl overflow-hidden border border-border bg-white shadow">
-            <iframe
-              src="/tableB.pdf"
-              className="w-full h-full"
-              title="Table B Rules PDF"
-            />
+          {table?.html && !isHtmlEmpty(table.html) && (
+            <div className="mx-auto max-w-5xl mb-12 rounded-2xl border border-border bg-white p-6 shadow-md md:p-10">
+              <article
+                className="prose prose-zinc max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-6 prose-h2:text-2xl prose-h3:mt-4 prose-h3:text-xl prose-p:my-4 prose-p:leading-7 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-blockquote:rounded-r-lg prose-blockquote:border-l-4 prose-blockquote:border-primary/60 prose-blockquote:bg-primary/5 prose-blockquote:px-4 prose-blockquote:py-3 prose-figure:my-6 prose-img:rounded-xl prose-img:border prose-img:border-border prose-table:block prose-table:w-full prose-table:overflow-x-auto prose-th:bg-muted/60 prose-th:px-3 prose-th:py-2 prose-td:px-3 prose-td:py-2"
+                dangerouslySetInnerHTML={{ __html: table.html }}
+              />
+            </div>
+          )}
+
+          <div className="w-full h-[80vh] rounded-2xl overflow-hidden border border-border bg-white shadow relative">
+            {isLoading ? (
+              <div className="absolute inset-0 flex items-center justify-center bg-slate-50">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+              </div>
+            ) : (
+              <iframe
+                src={table?.pdf_url || '/tableB.pdf'}
+                className="w-full h-full"
+                title="Table B Rules PDF"
+              />
+            )}
           </div>
         </div>
       </section>

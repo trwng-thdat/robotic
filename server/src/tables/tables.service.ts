@@ -17,7 +17,8 @@ export class TablesService {
   ) {}
 
   async create(createTableDto: CreateTableDto, file?: Express.Multer.File) {
-    this.validateHtml(createTableDto.html);
+    const htmlContent = createTableDto.html ?? '';
+    this.validateHtml(htmlContent);
 
     const normalizedName = this.normalizeName(createTableDto.name);
 
@@ -26,6 +27,7 @@ export class TablesService {
 
     const data: Prisma.tablesCreateInput = {
       ...createTableDto,
+      html: htmlContent,
       name: normalizedName,
     };
 
@@ -63,6 +65,19 @@ export class TablesService {
 
     if (!table) {
       throw new NotFoundException('Table not found');
+    }
+
+    return table;
+  }
+
+  async findByName(name: string) {
+    const normalizedName = this.normalizeName(name);
+    const table = await this.prisma.tables.findUnique({
+      where: { name: normalizedName },
+    });
+
+    if (!table) {
+      throw new NotFoundException(`Table ${normalizedName} not found`);
     }
 
     return table;
@@ -111,13 +126,10 @@ export class TablesService {
     updateTableDto: UpdateTableDto,
     file: Express.Multer.File,
   ) {
-    if (updateTableDto.html === undefined) {
-      throw new BadRequestException('html is required when uploading a PDF');
-    }
-
-    this.validateHtml(updateTableDto.html);
-
     const table = await this.findOne(id);
+
+    const htmlContent = updateTableDto.html ?? table.html;
+    this.validateHtml(htmlContent);
 
     if (table.pdf_url) {
       throw new BadRequestException('Remove the existing PDF before uploading a new one');
@@ -125,7 +137,7 @@ export class TablesService {
 
     const pdfUrl = await this.uploadService.uploadPdf(file);
     const data: Prisma.tablesUpdateInput = {
-      html: updateTableDto.html,
+      html: htmlContent,
       pdf_url: pdfUrl,
     };
 
@@ -213,9 +225,9 @@ export class TablesService {
     return normalizedName;
   }
 
-  private validateHtml(html: string) {
-    if (typeof html !== 'string' || !html.trim()) {
-      throw new BadRequestException('html is required');
+  private validateHtml(html: any) {
+    if (typeof html !== 'string') {
+      throw new BadRequestException('html must be a string');
     }
   }
 }

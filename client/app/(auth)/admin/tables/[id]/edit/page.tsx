@@ -90,10 +90,6 @@ export default function EditTablePage() {
       return null;
     }
 
-    if (!html.trim()) {
-      toast.error('HTML content is required');
-      return null;
-    }
 
     return { name: normalizedName, html };
   };

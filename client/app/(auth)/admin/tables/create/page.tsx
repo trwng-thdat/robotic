@@ -47,10 +47,6 @@ export default function CreateTablePage() {
       return;
     }
 
-    if (!html.trim()) {
-      toast.error('HTML content is required');
-      return;
-    }
 
     if (!pdf) {
       toast.error('PDF file is required');

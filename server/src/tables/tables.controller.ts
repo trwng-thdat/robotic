@@ -47,6 +47,11 @@ export class TablesController {
     return this.tablesService.findAll();
   }
 
+  @Get('name/:name')
+  findByName(@Param('name') name: string) {
+    return this.tablesService.findByName(name);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.tablesService.findOne(id);
