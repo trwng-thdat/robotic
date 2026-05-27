@@ -8,7 +8,7 @@ import { PrismaModule } from './prisma.module';
 
 import { AuthMiddleware } from './common/middleware/auth.middleware';
 import { TimelinesModule } from './timelines/timelines.module';
-import { StageRulesModule } from './stage-rules/stage-rules.module';
+import { TablesModule } from './tables/tables.module';
 import { UploadModule } from './upload/upload.module';
 import { NewsModule } from './news/news.module';
 import { EmailModule } from './email/email.module';
@@ -27,7 +27,7 @@ import { AlbumModule } from './album/album.module';
     AuthenticationModule,
     PrismaModule,
     TimelinesModule,
-    StageRulesModule,
+    TablesModule,
     UploadModule,
     AlbumModule,
     NewsModule,
