@@ -1,34 +1,25 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import {
-  Calendar,
-  LogOut,
-  Menu,
-  Newspaper,
-  TableOfContents,
-  Images,
-} from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Calendar, Images, LogOut, Menu, Newspaper, Table2 } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 
 export function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
-
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
-    { href: '/admin/news', label: 'Tin Tức', icon: Newspaper },
+    { href: '/admin/news', label: 'News', icon: Newspaper },
     { href: '/admin/album', label: 'Album', icon: Images },
     { href: '/admin/timeline', label: 'Timeline', icon: Calendar },
-    { href: '/admin/stage-rules', label: 'Luật Lệ', icon: TableOfContents },
+    { href: '/admin/tables', label: 'Tables', icon: Table2 },
   ];
 
-  const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   const handleLogout = async () => {
     await fetch('/api/logout', {
@@ -95,7 +86,7 @@ export function AdminSidebar() {
             onClick={handleLogout}
           >
             <LogOut className="w-4 h-4" />
-            Đăng Xuất
+            Logout
           </Button>
         </div>
       </aside>
