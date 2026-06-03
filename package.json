@@ -1,4 +1,5 @@
 {
+  "packageManager": "pnpm@10.32.1",
   "devDependencies": {
     "commitizen": "^4.3.1",
     "cz-git": "^1.12.0"

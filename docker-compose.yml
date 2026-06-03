@@ -1,0 +1,27 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    ports:
+      - "4000:4000"
+    env_file:
+      - server/.env
+    environment:
+      - PORT=4000
+    restart: always
+
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - client/.env
+    environment:
+      - SERVER_URL=http://server:4000
+      - PORT=3000
+    depends_on:
+      - server
+    restart: always
