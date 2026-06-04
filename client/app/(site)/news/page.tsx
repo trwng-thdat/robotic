@@ -87,9 +87,9 @@ export default function NewsPage() {
                   <Link
                     href={`/news/${item.id}`}
                     key={item.id}
-                    className="group"
+                    className="group flex flex-col h-full"
                   >
-                    <article className="bg-card border border-border rounded-2xl overflow-hidden hover:shadow-xl hover:border-primary/50 transition-all duration-300">
+                    <article className="bg-card border border-border rounded-2xl overflow-hidden hover:shadow-xl hover:border-primary/50 transition-all duration-300 flex flex-col h-full w-full">
                       <div className="relative h-48 bg-gradient-to-br from-primary/20 via-secondary/10 to-muted overflow-hidden">
                         {item.thumbnail_url ? (
                           <img
@@ -111,7 +111,7 @@ export default function NewsPage() {
                         </div>
                       </div>
 
-                      <div className="p-6">
+                      <div className="p-6 flex-1 flex flex-col">
                         <div className="flex items-center gap-2 text-muted-foreground text-sm mb-3">
                           <Calendar size={14} />
                           <span>
@@ -128,7 +128,7 @@ export default function NewsPage() {
                           {item.description}
                         </p>
 
-                        <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
+                        <div className="flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all mt-auto">
                           <span>Đọc thêm</span>
                           <ArrowRight size={16} />
                         </div>
