@@ -41,7 +41,7 @@ export function ContactEmailForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="max-w-xl mx-auto rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm p-6 md:p-8 text-left"
+      className="max-w-xl mx-auto rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md p-5 md:p-8 text-left shadow-2xl shadow-black/10"
     >
       <div className="space-y-5">
         <div>
@@ -56,7 +56,7 @@ export function ContactEmailForm() {
             type="email"
             placeholder="example@email.com"
             required
-            className="h-11 bg-white text-slate-900 placeholder:text-slate-400 border-transparent focus-visible:ring-white/50"
+            className="h-11 bg-white/95 text-slate-900 placeholder:text-slate-400 border-transparent focus-visible:ring-white/50 focus-visible:ring-2 focus-visible:border-white/40 transition-all duration-200 rounded-xl"
             value={email}
             onChange={event => setEmail(event.target.value)}
           />
@@ -74,7 +74,7 @@ export function ContactEmailForm() {
             type="tel"
             placeholder="09xxxxxxxx"
             required
-            className="h-11 bg-white text-slate-900 placeholder:text-slate-400 border-transparent focus-visible:ring-white/50"
+            className="h-11 bg-white/95 text-slate-900 placeholder:text-slate-400 border-transparent focus-visible:ring-white/50 focus-visible:ring-2 focus-visible:border-white/40 transition-all duration-200 rounded-xl"
             value={phone}
             onChange={event => setPhone(event.target.value)}
           />
@@ -83,7 +83,7 @@ export function ContactEmailForm() {
         <Button
           type="submit"
           disabled={isLoading}
-          className="w-full h-11 bg-white text-primary font-semibold hover:bg-slate-50 hover:shadow-md transition-all duration-200 disabled:opacity-60"
+          className="shimmer-btn w-full h-11 text-white font-semibold hover:shadow-lg hover:shadow-white/10 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 rounded-xl border border-white/20"
         >
           {isLoading ? 'Submitting...' : 'Register'}
         </Button>

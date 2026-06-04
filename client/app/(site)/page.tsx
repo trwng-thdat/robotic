@@ -14,6 +14,7 @@ import {
   Layers,
   Milestone,
   ArrowRight,
+  MousePointerClick,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -82,17 +83,19 @@ function RulesCard({
   return (
     <Link href={path} className="group relative cursor-pointer block h-full">
       {/* Hover glow layer */}
-      <div className="absolute -inset-0.5 bg-gradient-to-br from-primary to-secondary rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm" />
+      <div className="absolute -inset-0.5 bg-gradient-to-br from-primary to-secondary rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
 
-      <div className="relative bg-white p-8 rounded-2xl border-2 border-slate-200 group-hover:border-transparent group-hover:shadow-xl transition-all duration-300 h-full flex flex-col">
+      <div className="card-accent-top relative bg-white/90 backdrop-blur-sm p-6 md:p-8 rounded-2xl border-2 border-slate-200 group-hover:border-transparent group-hover:shadow-xl transition-all duration-300 h-full flex flex-col">
         {/* Large letter watermark */}
-        <div className="gradient-text text-8xl font-black leading-none mb-4 select-none">
+        <div className="gradient-text text-6xl md:text-8xl font-black leading-none mb-4 select-none transition-transform duration-500 group-hover:scale-110 origin-bottom-left">
           {letter}
         </div>
-        <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors duration-200">
+        <h3 className="text-xl md:text-2xl font-bold mb-3 group-hover:text-primary transition-colors duration-200">
           {title}
         </h3>
-        <p className="text-slate-600 mb-6 flex-1">{desc}</p>
+        <p className="text-slate-600 mb-6 flex-1 text-sm md:text-base">
+          {desc}
+        </p>
         <div className="flex items-center gap-2 text-primary font-semibold text-sm">
           Tìm hiểu thêm
           <ArrowRight
@@ -112,7 +115,7 @@ function TimelineClient({ timelines }: { timelines: Time[] }) {
   if (!timelines || timelines.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 max-w-3xl mx-auto">
-        <div className="text-center space-y-4 border-2 border-dashed border-slate-200 rounded-2xl p-8 md:p-12 bg-slate-50">
+        <div className="text-center space-y-4 border-2 border-dashed border-slate-200 rounded-2xl p-8 md:p-12 bg-slate-50/80 backdrop-blur-sm">
           <Calendar className="w-14 h-14 text-slate-300 mx-auto" />
           <p className="text-lg font-semibold text-slate-700">
             Các mốc thời gian đang được Ban Tổ Chức cập nhật
@@ -125,8 +128,10 @@ function TimelineClient({ timelines }: { timelines: Time[] }) {
 
   return (
     <div className="relative max-w-3xl mx-auto px-4">
+      {/* Glow behind center line */}
+      <div className="absolute left-[24px] md:left-1/2 -translate-x-1/2 top-4 bottom-12 w-4 bg-primary/10 blur-xl rounded-full" />
       {/* Central line for desktop / Left line for mobile */}
-      <div className="absolute left-[24px] md:left-1/2 -translate-x-1/2 top-4 bottom-12 w-0.5 bg-gradient-to-b from-primary/50 via-primary/30 to-transparent" />
+      <div className="absolute left-[24px] md:left-1/2 -translate-x-1/2 top-4 bottom-12 w-0.5 bg-gradient-to-b from-primary/60 via-primary/30 to-transparent" />
 
       <div className="space-y-12">
         {timelines.map((item, i) => {
@@ -142,8 +147,8 @@ function TimelineClient({ timelines }: { timelines: Time[] }) {
               distance={30}
             >
               <div className="relative flex items-start group">
-                {/* Number circle (absolute in the center on desktop, relative on the left on mobile) */}
-                <div className="absolute left-1 md:left-1/2 md:-translate-x-1/2 top-0 w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm ring-4 ring-primary/10 group-hover:ring-primary/30 transition-all duration-300 z-10">
+                {/* Number circle */}
+                <div className="absolute left-1 md:left-1/2 md:-translate-x-1/2 top-0 w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm ring-4 ring-primary/10 group-hover:ring-primary/30 group-hover:animate-pulse-ring transition-all duration-300 z-10">
                   {i + 1}
                 </div>
 
@@ -154,7 +159,7 @@ function TimelineClient({ timelines }: { timelines: Time[] }) {
                   <div className="inline-block text-xs font-bold text-primary uppercase tracking-widest mb-2 bg-primary/10 px-3 py-1 rounded-full">
                     {dateStr}
                   </div>
-                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors duration-200">
+                  <h3 className="text-lg md:text-xl font-bold mb-2 group-hover:text-primary transition-colors duration-200">
                     {item.title}
                   </h3>
                   <p className="text-slate-600 text-sm leading-relaxed">
@@ -178,38 +183,71 @@ export default async function Home() {
 
   return (
     <div className="bg-white text-foreground min-h-screen">
+      {/* ─── Poster ───────────────────────────────────────────────── */}
+      <section className="section-divider relative pt-24 pb-12 md:pt-32 md:pb-16 bg-gradient-to-b from-[#0a051d] via-[#090518] to-[#0d0727] overflow-hidden flex flex-col items-center justify-center">
+        {/* Subtle dot pattern and background glow */}
+        <div className="pointer-events-none absolute inset-0 dot-grid opacity-10" />
+        <div className="pointer-events-none absolute -top-40 w-full h-80 bg-primary/10 rounded-full blur-3xl" />
+        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-secondary/5 rounded-full blur-3xl animate-glow-pulse" />
+
+        <div className="relative max-w-5xl mx-auto px-4 md:px-6 w-full z-10">
+          <ScrollReveal direction="up" duration={700}>
+            <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden shadow-2xl shadow-primary/5 border border-white/10 hover:border-white/20 hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-500 ease-out">
+              <Image
+                src="/images/20260603-poster-khoi-dong-04.png"
+                alt="Poster Khởi Động ROBOCUS 2026"
+                fill
+                className="object-cover md:object-contain"
+                sizes="(max-width: 768px) 100vw, 1024px"
+                priority
+              />
+            </div>
+          </ScrollReveal>
+        </div>
+
+        {/* Scroll-down indicator */}
+        <div className="mt-8 md:mt-10 flex flex-col items-center gap-2 z-10">
+          <span className="text-white/40 text-xs font-semibold uppercase tracking-widest hidden md:block">
+            Khám phá
+          </span>
+          <ChevronDown className="w-6 h-6 text-white/50 animate-bounce-down" />
+        </div>
+      </section>
+
       {/* ─── HERO ────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-slate-50 to-blue-50/40 py-24 md:py-36">
+      <section className="section-divider relative overflow-hidden bg-gradient-to-br from-white via-slate-50 to-blue-50/40 py-16 md:py-28">
+        {/* Dot grid pattern */}
+        <div className="pointer-events-none absolute inset-0 dot-grid opacity-40" />
         {/* Background orbs */}
-        <div className="pointer-events-none absolute top-0 right-0 w-[520px] h-[520px] bg-primary/8 rounded-full blur-3xl -translate-y-1/3 translate-x-1/4 animate-glow-pulse" />
-        <div className="pointer-events-none absolute bottom-0 left-0 w-[400px] h-[400px] bg-secondary/6 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 animate-glow-pulse delay-300" />
+        <div className="pointer-events-none absolute top-0 right-0 w-[420px] h-[420px] bg-primary/8 rounded-full blur-3xl -translate-y-1/3 translate-x-1/4 animate-glow-pulse" />
+        <div className="pointer-events-none absolute bottom-0 left-0 w-[320px] h-[320px] bg-secondary/6 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 animate-glow-pulse delay-300" />
 
         <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             {/* Left: Copy */}
-            <div className="space-y-7 animate-fade-up">
+            <div className="space-y-6 animate-fade-up text-center md:text-left">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-bold uppercase tracking-wider">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                 Robocus 2026
               </div>
 
               <div>
-                <h1 className="text-4xl md:text-5xl font-black leading-tight text-slate-900">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight text-slate-900">
                   Sáng Tạo &amp;{' '}
                   <span className="gradient-text">Chinh Phục</span>
                 </h1>
               </div>
 
-              <p className="text-lg text-slate-600 max-w-lg leading-relaxed">
+              <p className="text-base md:text-lg text-slate-600 max-w-lg leading-relaxed mx-auto md:mx-0">
                 Sân chơi công nghệ đỉnh cao dành cho những bạn trẻ đam mê
                 robotics và trí tuệ nhân tạo. Cơ hội thể hiện tài năng — không
                 giới hạn.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row gap-3 pt-2 justify-center md:justify-start">
                 <a
                   href="#contact"
-                  className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5 transition-all duration-200"
+                  className="shimmer-btn group inline-flex items-center justify-center gap-2 px-8 py-3.5 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5 transition-all duration-200"
                 >
                   Đăng Ký Ngay
                   <ArrowRight
@@ -275,46 +313,46 @@ export default async function Home() {
       </section>
 
       {/* ─── INTRO ───────────────────────────────────────────────── */}
-      <section id="intro" className="py-20 md:py-28 bg-white">
+      <section id="intro" className="section-divider py-16 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           {/* Section label */}
           <ScrollReveal direction="up" duration={600}>
-            <div className="text-center mb-14">
+            <div className="text-center mb-10 md:mb-14">
               <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
                 Giới Thiệu
               </span>
-              <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-4">
+              <h2 className="text-3xl md:text-5xl font-bold mt-4 mb-4">
                 ROBOCUS <span className="gradient-text">2026</span>
               </h2>
-              <p className="text-lg text-slate-500 max-w-2xl mx-auto">
+              <p className="text-base md:text-lg text-slate-500 max-w-2xl mx-auto">
                 Cuộc thi giải pháp sáng tạo Robot ROBOCUS — sân chơi dành cho
                 học sinh đam mê công nghệ, lập trình và robotics.
               </p>
             </div>
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-5 md:gap-6">
             {[
               {
                 icon: Cog,
                 title: 'STEAM',
                 desc: 'Tiếp cận kiến thức Khoa học, Công nghệ, Kỹ thuật, Nghệ thuật và Toán học qua trải nghiệm thực hành lắp ráp và lập trình robot.',
                 color: 'text-blue-600',
-                bg: 'bg-blue-50',
+                bg: 'bg-gradient-to-br from-blue-50 to-blue-100/50',
               },
               {
                 icon: Lightbulb,
                 title: 'Sáng Tạo',
                 desc: 'Không ngừng đổi mới qua từng năm, mang đến sân chơi tri thức đầy thú vị, bất ngờ và bứt phá.',
                 color: 'text-amber-600',
-                bg: 'bg-amber-50',
+                bg: 'bg-gradient-to-br from-amber-50 to-amber-100/50',
               },
               {
                 icon: Rocket,
                 title: 'Chinh Phục',
                 desc: 'Sân chơi bổ ích để các bạn thử sức, học hỏi và phát triển kỹ năng trong lĩnh vực robotics và công nghệ.',
                 color: 'text-rose-600',
-                bg: 'bg-rose-50',
+                bg: 'bg-gradient-to-br from-rose-50 to-rose-100/50',
               },
             ].map((item, i) => {
               const Icon = item.icon;
@@ -327,13 +365,13 @@ export default async function Home() {
                   distance={30}
                   className="h-full"
                 >
-                  <div className="group p-8 border border-slate-200 rounded-2xl hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 h-full">
+                  <div className="card-accent-top group p-6 md:p-8 bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 h-full">
                     <div
                       className={`mb-5 inline-flex items-center justify-center w-12 h-12 rounded-2xl ${item.bg} ${item.color}`}
                     >
                       <Icon className="w-6 h-6" strokeWidth={1.75} />
                     </div>
-                    <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors duration-200">
+                    <h3 className="text-lg md:text-xl font-bold mb-3 group-hover:text-primary transition-colors duration-200">
                       {item.title}
                     </h3>
                     <p className="text-slate-500 leading-relaxed text-sm">
@@ -348,16 +386,21 @@ export default async function Home() {
       </section>
 
       {/* ─── ABOUT ───────────────────────────────────────────────── */}
-      <section id="about" className="py-20 md:py-28 bg-slate-50">
+      <section
+        id="about"
+        className="section-divider relative py-16 md:py-28 bg-slate-50 overflow-hidden"
+      >
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+          {/* Decorative orb */}
+          <div className="pointer-events-none absolute top-1/2 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 hidden md:block" />
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
             {/* Left */}
             <ScrollReveal direction="left" duration={700} distance={50}>
               <div>
                 <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
                   Về Cuộc Thi
                 </span>
-                <h2 className="text-4xl font-bold mt-5 mb-6">
+                <h2 className="text-3xl md:text-4xl font-bold mt-5 mb-6">
                   Về <span className="gradient-text">ROBOCUS 2026</span>
                 </h2>
                 <p className="text-slate-600 mb-5 leading-relaxed">
@@ -365,44 +408,6 @@ export default async function Home() {
                   tạo. Chúng tôi mang đến sân chơi bổ ích, mở rộng quy mô và
                   nâng cao chất lượng cuộc thi.
                 </p>
-                <p className="text-slate-600 mb-7 leading-relaxed">
-                  Với không khí sôi động, cạnh tranh nhưng tràn đầy tinh thần
-                  học hỏi, ROBOCUS là nơi các bạn trẻ có thể:
-                </p>
-                <ul className="space-y-3">
-                  {[
-                    {
-                      text: 'Phát triển kỹ năng lập trình và robotics',
-                      icon: BrainCircuit,
-                    },
-                    {
-                      text: 'Học hỏi từ các chuyên gia trong lĩnh vực',
-                      icon: GraduationCap,
-                    },
-                    { text: 'Kết nối với những bạn cùng đam mê', icon: Users },
-                    { text: 'Chinh phục những thử thách mới', icon: Trophy },
-                  ].map((item, i) => {
-                    const Icon = item.icon;
-                    return (
-                      <ScrollReveal
-                        key={i}
-                        direction="left"
-                        delay={200 + i * 100}
-                        duration={500}
-                        distance={20}
-                      >
-                        <li className="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 hover:border-primary/40 hover:shadow-md transition-all duration-200 group">
-                          <div className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-all duration-200">
-                            <Icon className="w-4 h-4" />
-                          </div>
-                          <span className="text-slate-700 font-medium text-sm">
-                            {item.text}
-                          </span>
-                        </li>
-                      </ScrollReveal>
-                    );
-                  })}
-                </ul>
               </div>
             </ScrollReveal>
 
@@ -416,7 +421,7 @@ export default async function Home() {
                 },
                 { number: '50+', label: 'Đội thi đấu tham gia', icon: Users2 },
                 { number: '150+', label: 'Thí sinh tham gia', icon: UserCheck },
-                { number: '4', label: 'Hạng mục thi đấu', icon: Layers },
+                { number: '3', label: 'Hạng mục thi đấu', icon: Layers },
               ].map((card, i) => {
                 const Icon = card.icon;
                 return (
@@ -426,7 +431,7 @@ export default async function Home() {
                     delay={i * 120}
                     duration={600}
                   >
-                    <div className="bg-white p-7 rounded-2xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 group">
+                    <div className="bg-white/90 backdrop-blur-sm p-5 md:p-7 rounded-2xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 group">
                       <div className="flex justify-between items-start mb-4">
                         <div className="gradient-text text-4xl md:text-5xl font-black tracking-tight">
                           {card.number}
@@ -448,14 +453,14 @@ export default async function Home() {
       </section>
 
       {/* ─── RULES ───────────────────────────────────────────────── */}
-      <section id="rules" className="py-20 md:py-28 bg-white">
+      <section id="rules" className="section-divider py-16 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <ScrollReveal direction="up" duration={600}>
             <div className="text-center mb-14">
               <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
                 Thể Lệ
               </span>
-              <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-4">
+              <h2 className="text-3xl md:text-5xl font-bold mt-4 mb-4">
                 Nội Dung <span className="gradient-text">Bảng Đấu</span>
               </h2>
               <p className="text-lg text-slate-500 max-w-2xl mx-auto">
@@ -465,7 +470,7 @@ export default async function Home() {
             </div>
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-5 md:gap-8">
             {[
               {
                 letter: 'A',
@@ -507,14 +512,17 @@ export default async function Home() {
       </section>
 
       {/* ─── TIMELINE ────────────────────────────────────────────── */}
-      <section id="timeline" className="py-20 md:py-28 bg-slate-50">
+      <section
+        id="timeline"
+        className="section-divider py-16 md:py-28 bg-slate-50"
+      >
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <ScrollReveal direction="up" duration={600}>
             <div className="text-center mb-14">
               <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
                 Lịch Trình
               </span>
-              <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-4">
+              <h2 className="text-3xl md:text-5xl font-bold mt-4 mb-4">
                 Timeline <span className="gradient-text">Cuộc Thi</span>
               </h2>
               <p className="text-lg text-slate-500">
@@ -528,7 +536,10 @@ export default async function Home() {
       </section>
 
       {/* ─── HISTORY ─────────────────────────────────────────────── */}
-      <section id="history" className="py-20 md:py-28 bg-white overflow-hidden">
+      <section
+        id="history"
+        className="section-divider py-16 md:py-28 bg-white overflow-hidden"
+      >
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="grid lg:grid-cols-12 gap-10 items-stretch">
             {/* Left column */}
@@ -538,7 +549,7 @@ export default async function Home() {
                   <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
                     Hành Trình ROBOCUS
                   </span>
-                  <h2 className="text-4xl md:text-5xl font-extrabold uppercase mt-5 text-slate-900 leading-tight">
+                  <h2 className="text-3xl md:text-5xl font-extrabold uppercase mt-5 text-slate-900 leading-tight">
                     ROBOCUS Qua <br />
                     <span className="gradient-text">Các Mùa</span>
                   </h2>
@@ -611,14 +622,14 @@ export default async function Home() {
       </section>
 
       {/* ─── ORGANIZERS ──────────────────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-slate-50">
+      <section className="section-divider py-16 md:py-28 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <ScrollReveal direction="up" duration={600}>
             <div className="text-center mb-14">
               <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
                 Đơn Vị
               </span>
-              <h2 className="text-4xl md:text-5xl font-bold mt-4">
+              <h2 className="text-3xl md:text-5xl font-bold mt-4">
                 Đơn Vị <span className="gradient-text">Tổ Chức</span>
               </h2>
             </div>
@@ -633,7 +644,7 @@ export default async function Home() {
               distance={30}
               className="h-full"
             >
-              <div className="group bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 h-full">
+              <div className="group bg-white/90 backdrop-blur-sm p-6 md:p-8 rounded-2xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 h-full">
                 <div className="h-14 mb-6">
                   <Image
                     src="/images/robotics-iot-club-hcmus-logo-new-from-T8-2024-1080x340-01.png"
@@ -662,9 +673,15 @@ export default async function Home() {
               distance={30}
               className="h-full"
             >
-              <div className="group bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 h-full">
+              <div className="group bg-white/90 backdrop-blur-sm p-6 md:p-8 rounded-2xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 h-full">
                 <div className="h-14 mb-6 flex items-center">
-                  <div className="text-2xl font-black text-slate-700">ITEC</div>
+                  <Image
+                    src="/images/logo ITEC-color.png"
+                    alt="Trung Tâm Đào Tạo Quốc Tế ITEC"
+                    width={160}
+                    height={56}
+                    className="h-full w-auto object-contain"
+                  />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-primary group-hover:underline decoration-primary/40">
                   Trung Tâm Đào Tạo Quốc Tế ITEC
@@ -683,18 +700,19 @@ export default async function Home() {
       {/* ─── CONTACT ─────────────────────────────────────────────── */}
       <section
         id="contact"
-        className="relative py-20 md:py-28 overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-blue-700 text-white"
+        className="relative py-16 md:py-28 overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-blue-700 text-white"
       >
         {/* Decorative blobs */}
-        <div className="pointer-events-none absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-secondary/10 rounded-full blur-3xl" />
+        <div className="pointer-events-none absolute top-0 right-0 w-80 h-80 bg-white/8 rounded-full blur-3xl animate-glow-pulse" />
+        <div className="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-secondary/15 rounded-full blur-3xl animate-glow-pulse delay-300" />
+        <div className="pointer-events-none absolute inset-0 dot-grid opacity-10" />
 
         <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10 text-center">
           <ScrollReveal direction="up" duration={700}>
             <span className="text-xs font-bold uppercase tracking-widest bg-white/15 px-4 py-1.5 rounded-full">
               Liên Hệ
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold mt-6 mb-4">
+            <h2 className="text-3xl md:text-5xl font-bold mt-6 mb-4">
               Tham Gia <span className="text-white/80">ROBOCUS 2026</span>
             </h2>
             <p className="text-lg text-white/80 max-w-2xl mx-auto mb-12">

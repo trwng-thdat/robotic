@@ -19,17 +19,18 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll(); // Check on mount
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? 'bg-white/90 backdrop-blur-xl shadow-sm border-b border-border/60'
-          : 'bg-white border-b border-border'
+          : 'bg-transparent border-b border-transparent'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between">
@@ -40,7 +41,9 @@ const Header = () => {
             alt="ROBOCUS 2026 Logo"
             width={140}
             height={40}
-            className="h-10 w-auto object-contain transition-opacity group-hover:opacity-80"
+            className={`h-10 w-auto object-contain transition-all duration-500 group-hover:opacity-80 ${
+              !scrolled ? 'brightness-0 invert' : ''
+            }`}
             priority
           />
         </Link>
@@ -51,16 +54,26 @@ const Header = () => {
             <Link
               key={link.href}
               href={link.href}
-              className="relative px-3 py-2 text-sm font-medium text-slate-700 rounded-lg hover:text-primary hover:bg-primary/5 transition-all duration-200 group"
+              className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 group ${
+                scrolled
+                  ? 'text-slate-700 hover:text-primary hover:bg-primary/5'
+                  : 'text-white/90 hover:text-white hover:bg-white/10'
+              }`}
             >
               {link.label}
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-200 rounded-full" />
+              <span className={`absolute bottom-1 left-3 right-3 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 rounded-full ${
+                scrolled ? 'bg-primary' : 'bg-white'
+              }`} />
             </Link>
           ))}
 
           <Link
             href="/#contact"
-            className="ml-3 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+            className={`ml-3 px-4 py-2 text-sm font-semibold rounded-lg hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 ${
+              scrolled
+                ? 'bg-primary text-white hover:bg-primary/90'
+                : 'bg-white/15 text-white border border-white/30 hover:bg-white/25 backdrop-blur-sm'
+            }`}
           >
             Đăng Ký
           </Link>
@@ -68,7 +81,9 @@ const Header = () => {
 
         {/* Mobile Hamburger */}
         <button
-          className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-100 transition"
+          className={`md:hidden w-9 h-9 flex items-center justify-center rounded-lg transition ${
+            scrolled ? 'hover:bg-slate-100 text-slate-700' : 'hover:bg-white/10 text-white'
+          }`}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle menu"
           aria-expanded={isMenuOpen}
@@ -83,7 +98,7 @@ const Header = () => {
           isMenuOpen ? 'max-h-[480px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="border-t border-border bg-white/95 backdrop-blur-sm px-4 py-4 flex flex-col gap-1">
+        <div className="border-t border-border bg-white/95 backdrop-blur-xl px-4 py-4 flex flex-col gap-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
