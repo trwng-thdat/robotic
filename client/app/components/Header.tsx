@@ -5,13 +5,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 const NAV_LINKS = [
-  { href: '/#intro',    label: 'Giới Thiệu' },
-  { href: '/#about',   label: 'Về Cuộc Thi' },
-  { href: '/news',     label: 'Tin Tức' },
-  { href: '/#rules',   label: 'Thể Lệ' },
-  { href: '/#timeline',label: 'Timeline' },
+  { href: '/#intro', label: 'Giới Thiệu' },
+  { href: '/#about', label: 'Về Cuộc Thi' },
+  { href: '/news', label: 'Tin Tức' },
+  { href: '/#rules', label: 'Thể Lệ' },
+  { href: '/#timeline', label: 'Timeline' },
   { href: '/#history', label: 'Lịch Sử' },
-  { href: '/#contact', label: 'Liên Hệ' },
 ];
 
 const Header = () => {
@@ -35,7 +34,11 @@ const Header = () => {
     >
       <nav className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group" aria-label="ROBOCUS trang chủ">
+        <Link
+          href="/"
+          className="flex items-center gap-2 group"
+          aria-label="ROBOCUS trang chủ"
+        >
           <Image
             src="/images/robocus2026-logo-01.png"
             alt="ROBOCUS 2026 Logo"
@@ -50,7 +53,7 @@ const Header = () => {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-1">
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.map(link => (
             <Link
               key={link.href}
               href={link.href}
@@ -61,14 +64,16 @@ const Header = () => {
               }`}
             >
               {link.label}
-              <span className={`absolute bottom-1 left-3 right-3 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 rounded-full ${
-                scrolled ? 'bg-primary' : 'bg-white'
-              }`} />
+              <span
+                className={`absolute bottom-1 left-3 right-3 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 rounded-full ${
+                  scrolled ? 'bg-primary' : 'bg-white'
+                }`}
+              />
             </Link>
           ))}
 
           <Link
-            href="/#contact"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfpBvlNYG1vE2jXkYRRDni5sm0zloHOA_N7_oST4WVNq03thQ/viewform?usp=dialog"
             className={`ml-3 px-4 py-2 text-sm font-semibold rounded-lg hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 ${
               scrolled
                 ? 'bg-primary text-white hover:bg-primary/90'
@@ -82,7 +87,9 @@ const Header = () => {
         {/* Mobile Hamburger */}
         <button
           className={`md:hidden w-9 h-9 flex items-center justify-center rounded-lg transition ${
-            scrolled ? 'hover:bg-slate-100 text-slate-700' : 'hover:bg-white/10 text-white'
+            scrolled
+              ? 'hover:bg-slate-100 text-slate-700'
+              : 'hover:bg-white/10 text-white'
           }`}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle menu"
@@ -99,7 +106,7 @@ const Header = () => {
         }`}
       >
         <div className="border-t border-border bg-white/95 backdrop-blur-xl px-4 py-4 flex flex-col gap-1">
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.map(link => (
             <a
               key={link.href}
               href={link.href}
@@ -109,13 +116,13 @@ const Header = () => {
               {link.label}
             </a>
           ))}
-          <a
+          <Link
             href="/#contact"
             className="mt-2 px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg text-center hover:bg-primary/90 transition"
             onClick={() => setIsMenuOpen(false)}
           >
             Đăng Ký
-          </a>
+          </Link>
         </div>
       </div>
     </header>

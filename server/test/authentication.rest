@@ -1,18 +1,18 @@
-POST https://robocus-api.onrender.com/authentication/register
+POST https://robotic-qopc.onrender.com/authentication/register
 Content-Type: application/json
 
 {
     "email": "admin",
-    "password": "123"
+    "password": "robocusadmin@1!"
 }
 
 ###
-POST https://robocus-api.onrender.com/authentication/login
+POST https://robotic-qopc.onrender.com/authentication/login
 Content-Type: application/json
 
 {
     "email": "admin",
-    "password": "123"
+    "password": "robocusadmin@1!"
 }   
 
 ###

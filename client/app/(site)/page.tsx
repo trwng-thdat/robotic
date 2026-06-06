@@ -19,7 +19,7 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import { AutoScrollAlbum } from '@/app/components/auto-scroll-album';
-import { ContactEmailForm } from '@/app/components/contact-email-form';
+import { RegisterCTA } from '@/app/components/register-cta';
 import { ScrollReveal, StaggerChildren } from '@/app/components/scroll-reveal';
 
 interface Time {
@@ -611,10 +611,8 @@ export default async function Home() {
                   Hình ảnh ROBOCUS
                 </span>
               </div>
-              <div className="relative flex-1 min-h-0">
-                <div className="absolute inset-0">
-                  <AutoScrollAlbum />
-                </div>
+              <div className="h-[420px] min-h-[420px] sm:h-[460px] md:h-[520px] lg:h-full lg:min-h-[520px]">
+                <AutoScrollAlbum />
               </div>
             </ScrollReveal>
           </div>
@@ -722,7 +720,7 @@ export default async function Home() {
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={200} duration={600}>
-            <ContactEmailForm />
+            <RegisterCTA />
           </ScrollReveal>
         </div>
       </section>
