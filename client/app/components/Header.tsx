@@ -28,7 +28,7 @@ const Header = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-white/90 backdrop-blur-xl shadow-sm border-b border-border/60'
+          ? 'bg-[#080622]/90 backdrop-blur-xl shadow-lg shadow-black/20 border-b border-white/10'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -44,9 +44,7 @@ const Header = () => {
             alt="ROBOCUS 2026 Logo"
             width={140}
             height={40}
-            className={`h-10 w-auto object-contain transition-all duration-500 group-hover:opacity-80 ${
-              !scrolled ? 'brightness-0 invert' : ''
-            }`}
+            className="h-10 w-auto object-contain brightness-0 invert transition-all duration-500 group-hover:opacity-80"
             priority
           />
         </Link>
@@ -59,14 +57,14 @@ const Header = () => {
               href={link.href}
               className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 group ${
                 scrolled
-                  ? 'text-slate-700 hover:text-primary hover:bg-primary/5'
+                  ? 'text-white/80 hover:text-white hover:bg-white/10'
                   : 'text-white/90 hover:text-white hover:bg-white/10'
               }`}
             >
               {link.label}
               <span
                 className={`absolute bottom-1 left-3 right-3 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 rounded-full ${
-                  scrolled ? 'bg-primary' : 'bg-white'
+                  scrolled ? 'bg-secondary' : 'bg-white'
                 }`}
               />
             </Link>
@@ -76,7 +74,7 @@ const Header = () => {
             href="https://docs.google.com/forms/d/e/1FAIpQLSfpBvlNYG1vE2jXkYRRDni5sm0zloHOA_N7_oST4WVNq03thQ/viewform?usp=dialog"
             className={`ml-3 px-4 py-2 text-sm font-semibold rounded-lg hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 ${
               scrolled
-                ? 'bg-primary text-white hover:bg-primary/90'
+                ? 'bg-white/10 text-white border border-white/20 hover:bg-secondary hover:border-secondary'
                 : 'bg-white/15 text-white border border-white/30 hover:bg-white/25 backdrop-blur-sm'
             }`}
           >
@@ -88,7 +86,7 @@ const Header = () => {
         <button
           className={`md:hidden w-9 h-9 flex items-center justify-center rounded-lg transition ${
             scrolled
-              ? 'hover:bg-slate-100 text-slate-700'
+              ? 'hover:bg-white/10 text-white'
               : 'hover:bg-white/10 text-white'
           }`}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -105,12 +103,12 @@ const Header = () => {
           isMenuOpen ? 'max-h-[480px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="border-t border-border bg-white/95 backdrop-blur-xl px-4 py-4 flex flex-col gap-1">
+        <div className="border-t border-white/10 bg-[#080622]/95 backdrop-blur-xl px-4 py-4 flex flex-col gap-1">
           {NAV_LINKS.map(link => (
             <a
               key={link.href}
               href={link.href}
-              className="px-3 py-2.5 text-sm font-medium text-slate-700 rounded-lg hover:text-primary hover:bg-primary/5 transition-all duration-200"
+              className="px-3 py-2.5 text-sm font-medium text-white/80 rounded-lg hover:text-white hover:bg-white/10 transition-all duration-200"
               onClick={() => setIsMenuOpen(false)}
             >
               {link.label}
@@ -118,7 +116,7 @@ const Header = () => {
           ))}
           <Link
             href="/#contact"
-            className="mt-2 px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg text-center hover:bg-primary/90 transition"
+            className="mt-2 px-4 py-2.5 bg-secondary text-white text-sm font-semibold rounded-lg text-center hover:bg-secondary/90 transition"
             onClick={() => setIsMenuOpen(false)}
           >
             Đăng Ký

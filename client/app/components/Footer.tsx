@@ -4,7 +4,7 @@ import { Facebook, Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="bg-slate-900 text-white">
+    <footer className="bg-[#080622] text-white">
       {/* Gradient top border */}
       <div className="h-1 w-full bg-gradient-to-r from-primary via-primary/60 to-secondary" />
 
@@ -21,7 +21,7 @@ const Footer = () => {
                 className="h-10 w-auto object-contain brightness-0 invert"
               />
             </Link>
-            <p className="text-slate-400 text-sm leading-relaxed">
+            <p className="text-white/60 text-sm leading-relaxed">
               Sân chơi công nghệ – sáng tạo robot dành cho thế hệ trẻ đam mê STEAM.
             </p>
 
@@ -32,14 +32,14 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-primary/80 flex items-center justify-center transition-colors duration-200"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-secondary/90 flex items-center justify-center transition-colors duration-200"
               >
                 <Facebook size={16} />
               </a>
               <a
                 href="mailto:robotics@hcmus.edu.vn"
                 aria-label="Email"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-primary/80 flex items-center justify-center transition-colors duration-200"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-secondary/90 flex items-center justify-center transition-colors duration-200"
               >
                 <Mail size={16} />
               </a>
@@ -48,10 +48,10 @@ const Footer = () => {
 
           {/* Nav links */}
           <div>
-            <h4 className="font-bold text-sm uppercase tracking-widest mb-5 text-slate-300">
+            <h4 className="font-bold text-sm uppercase tracking-widest mb-5 text-white/70">
               Điều Hướng
             </h4>
-            <ul className="space-y-3 text-slate-400 text-sm">
+            <ul className="space-y-3 text-white/60 text-sm">
               {[
                 { href: '/#intro',    label: 'Giới Thiệu' },
                 { href: '/#about',   label: 'Về Cuộc Thi' },
@@ -69,10 +69,10 @@ const Footer = () => {
 
           {/* Info */}
           <div>
-            <h4 className="font-bold text-sm uppercase tracking-widest mb-5 text-slate-300">
+            <h4 className="font-bold text-sm uppercase tracking-widest mb-5 text-white/70">
               Bảng Thi
             </h4>
-            <ul className="space-y-3 text-slate-400 text-sm">
+            <ul className="space-y-3 text-white/60 text-sm">
               {[
                 { href: '/table/a', label: 'Bảng A' },
                 { href: '/table/b', label: 'Bảng B' },
@@ -94,10 +94,10 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="font-bold text-sm uppercase tracking-widest mb-5 text-slate-300">
+            <h4 className="font-bold text-sm uppercase tracking-widest mb-5 text-white/70">
               Liên Hệ
             </h4>
-            <ul className="space-y-3 text-slate-400 text-sm">
+            <ul className="space-y-3 text-white/60 text-sm">
               <li className="flex items-start gap-2">
                 <MapPin size={14} className="mt-0.5 flex-shrink-0 text-primary" />
                 <span>227 Nguyễn Văn Cừ, P.4, Q.5, TP.HCM</span>
@@ -119,7 +119,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-xs">
+        <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-white/40 text-xs">
           <p>© 2026 ROBOCUS — CLB Robotics IoT, Trường ĐH Khoa học Tự nhiên ĐHQG-HCM</p>
           <div className="flex items-center gap-4">
             <Image

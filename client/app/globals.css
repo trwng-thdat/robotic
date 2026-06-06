@@ -5,37 +5,37 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0); /* Pure White */
-  --foreground: oklch(0.12 0 0);
+  --background: #fbf7ff;
+  --foreground: #12162d;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.12 0 0);
+  --card-foreground: #12162d;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.12 0 0);
-  --primary: oklch(0.47 0.24 263.19); /* Logo Blue #0344dc */
+  --popover-foreground: #12162d;
+  --primary: #1f5fff; /* Poster electric blue */
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.63 0.25 30.1); /* Logo Red #ff1700 */
+  --secondary: #ff4b14; /* Poster orange-red */
   --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.95 0.02 263.19); /* Light Blue accent */
-  --accent-foreground: oklch(0.47 0.24 263.19);
-  --destructive: oklch(0.63 0.25 30.1); /* Logo Red */
+  --muted: #f0ecff;
+  --muted-foreground: #687091;
+  --accent: #ede8ff;
+  --accent-foreground: #1f5fff;
+  --destructive: #ff4b14;
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.47 0.24 263.19);
-  --chart-1: oklch(0.47 0.24 263.19); /* Blue */
-  --chart-2: oklch(0.63 0.25 30.1); /* Red */
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --border: #ddd7f4;
+  --input: #ddd7f4;
+  --ring: #1f5fff;
+  --chart-1: #1f5fff;
+  --chart-2: #ff4b14;
+  --chart-3: #8f62ff;
+  --chart-4: #f6b6ff;
+  --chart-5: #36d7ff;
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.47 0.24 263.19);
+  --sidebar-primary: #1f5fff;
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.95 0.02 263.19);
-  --sidebar-accent-foreground: oklch(0.47 0.24 263.19);
+  --sidebar-accent: #ede8ff;
+  --sidebar-accent-foreground: #1f5fff;
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 }
@@ -117,8 +117,8 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Logo Branding Colors */
-  --color-logo-blue: oklch(0.47 0.24 263.19); /* #0344dc */
-  --color-logo-red: oklch(0.63 0.25 30.1);    /* #ff1700 */
+  --color-logo-blue: #1f5fff;
+  --color-logo-red: #ff4b14;
   --color-logo-white: oklch(1 0 0);          /* #ffffff */
 }
 
@@ -152,9 +152,9 @@
 .gradient-text {
   background: linear-gradient(
     135deg,
-    oklch(0.47 0.24 263.19) 0%,   /* Logo Blue */
-    oklch(0.58 0.22 280) 40%,      /* Indigo mid */
-    oklch(0.63 0.25 30.1) 100%     /* Logo Red */
+    #1f5fff 0%,
+    #8f62ff 45%,
+    #ff4b14 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -201,9 +201,9 @@
   100% { background-position: 200% center; }
 }
 @keyframes pulse-ring {
-  0%   { box-shadow: 0 0 0 0 oklch(0.47 0.24 263.19 / 0.4); }
-  70%  { box-shadow: 0 0 0 10px oklch(0.47 0.24 263.19 / 0); }
-  100% { box-shadow: 0 0 0 0 oklch(0.47 0.24 263.19 / 0); }
+  0%   { box-shadow: 0 0 0 0 rgb(31 95 255 / 0.4); }
+  70%  { box-shadow: 0 0 0 10px rgb(31 95 255 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(31 95 255 / 0); }
 }
 @keyframes bounce-down {
   0%, 100% { transform: translateY(0); }
@@ -233,7 +233,7 @@
    Dot-grid background pattern
    ───────────────────────────────────────────── */
 .dot-grid {
-  background-image: radial-gradient(circle, oklch(0.47 0.24 263.19 / 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgb(31 95 255 / 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -269,11 +269,11 @@
 .shimmer-btn {
   background: linear-gradient(
     110deg,
-    oklch(0.47 0.24 263.19) 0%,
-    oklch(0.47 0.24 263.19) 40%,
-    oklch(0.55 0.22 263.19) 50%,
-    oklch(0.47 0.24 263.19) 60%,
-    oklch(0.47 0.24 263.19) 100%
+    #1f5fff 0%,
+    #1f5fff 36%,
+    #8f62ff 48%,
+    #ff4b14 62%,
+    #ff4b14 100%
   );
   background-size: 200% 100%;
 }
@@ -295,7 +295,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, oklch(0.47 0.24 263.19), oklch(0.58 0.22 280), oklch(0.63 0.25 30.1));
+  background: linear-gradient(90deg, #1f5fff, #8f62ff, #ff4b14);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
