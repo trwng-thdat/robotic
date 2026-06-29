@@ -10,7 +10,7 @@
     "generate": "prisma generate",
     "migrate:deploy": "prisma migrate deploy",
     "db:push": "prisma db push",
-    "render:build": "yarn install && nest build",
+    "render:build": "pnpm install --frozen-lockfile && pnpm generate && pnpm build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "dev": "nest start --watch",
