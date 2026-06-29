@@ -2,8 +2,10 @@
 
 import { Button } from '@/components/ui/button';
 import {
+  Building2,
   Calendar,
   ClipboardList,
+  Handshake,
   Images,
   LogOut,
   Menu,
@@ -25,6 +27,8 @@ export function AdminSidebar() {
     { href: '/admin/album', label: 'Album', icon: Images },
     { href: '/admin/timeline', label: 'Timeline', icon: Calendar },
     { href: '/admin/tables', label: 'Tables', icon: Table2 },
+    { href: '/admin/organizers', label: 'Organizers', icon: Building2 },
+    { href: '/admin/sponsors', label: 'Sponsors', icon: Handshake },
     { href: '/admin/register', label: 'Requests', icon: ClipboardList },
   ];
 
