@@ -66,6 +66,89 @@ async function getTimelines() {
   }
 }
 
+interface Organizer {
+  id: string;
+  name: string;
+  logo_url: string;
+  description: string | null;
+  display_order: number;
+}
+
+interface Sponsor extends Organizer {
+  tier: 'MAIN' | 'CO';
+  website_url: string | null;
+}
+
+/**
+ * Fetch organizers từ Backend (Public API)
+ */
+async function getOrganizers(): Promise<Organizer[]> {
+  try {
+    const res = await fetch(`${process.env.SERVER_URL}/organizers`, {
+      cache: 'no-store',
+    });
+
+    if (!res.ok) {
+      console.error('Failed to fetch organizers:', res.statusText);
+      return [];
+    }
+
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error('Error fetching organizers:', error);
+    return [];
+  }
+}
+
+/**
+ * Fetch sponsors từ Backend (Public API)
+ */
+async function getSponsors(): Promise<Sponsor[]> {
+  try {
+    const res = await fetch(`${process.env.SERVER_URL}/sponsors`, {
+      cache: 'no-store',
+    });
+
+    if (!res.ok) {
+      console.error('Failed to fetch sponsors:', res.statusText);
+      return [];
+    }
+
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error('Error fetching sponsors:', error);
+    return [];
+  }
+}
+
+/**
+ * SponsorCard Component
+ */
+function SponsorCard({ sponsor }: { sponsor: Sponsor }) {
+  return (
+    <div className="group flex-1 basis-full md:basis-0 min-w-0 md:min-w-60 bg-white/90 backdrop-blur-sm p-6 md:p-8 rounded-2xl border border-[#ddd4ff] hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 hover:border-primary/30 transition-all duration-300">
+      <div className="h-16 mb-6 flex items-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={sponsor.logo_url}
+          alt={sponsor.name}
+          className="h-full w-auto object-contain"
+        />
+      </div>
+      <h4 className="text-lg md:text-xl font-bold mb-3 text-primary group-hover:underline decoration-primary/40">
+        {sponsor.name}
+      </h4>
+      {sponsor.description && (
+        <p className="text-slate-500 leading-relaxed text-sm">
+          {sponsor.description}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /**
  * RulesCard Component
  */
@@ -179,7 +262,14 @@ function TimelineClient({ timelines }: { timelines: Time[] }) {
  * HomePage — Server Component
  */
 export default async function Home() {
-  const timelines = await getTimelines();
+  const [timelines, organizers, sponsors] = await Promise.all([
+    getTimelines(),
+    getOrganizers(),
+    getSponsors(),
+  ]);
+
+  const mainSponsors = sponsors.filter(s => s.tier === 'MAIN');
+  const coSponsors = sponsors.filter(s => s.tier === 'CO');
 
   return (
     <div className="bg-[#fbf7ff] text-foreground min-h-screen">
@@ -626,80 +716,104 @@ export default async function Home() {
       </section>
 
       {/* ─── ORGANIZERS ──────────────────────────────────────────── */}
-      <section className="section-divider py-16 md:py-28 bg-[#f2edff]">
-        <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <ScrollReveal direction="up" duration={600}>
-            <div className="text-center mb-14">
-              <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
-                Đơn Vị
-              </span>
-              <h2 className="text-3xl md:text-5xl font-bold mt-4">
-                Đơn Vị <span className="gradient-text">Tổ Chức</span>
-              </h2>
+      {organizers.length > 0 && (
+        <section className="section-divider py-16 md:py-28 bg-[#f2edff]">
+          <div className="max-w-7xl mx-auto px-4 md:px-6">
+            <ScrollReveal direction="up" duration={600}>
+              <div className="text-center mb-14">
+                <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
+                  Đơn Vị
+                </span>
+                <h2 className="text-3xl md:text-5xl font-bold mt-4">
+                  Đơn Vị <span className="gradient-text">Tổ Chức</span>
+                </h2>
+              </div>
+            </ScrollReveal>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              {organizers.map((org, i) => (
+                <ScrollReveal
+                  key={org.id}
+                  direction={i % 2 === 0 ? 'left' : 'right'}
+                  delay={i % 2 === 0 ? 0 : 100}
+                  duration={600}
+                  distance={30}
+                  className="h-full"
+                >
+                  <div className="group bg-white/90 backdrop-blur-sm p-6 md:p-8 rounded-2xl border border-[#ddd4ff] hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 h-full">
+                    <div className="h-14 mb-6 flex items-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={org.logo_url}
+                        alt={org.name}
+                        className="h-full w-auto object-contain"
+                      />
+                    </div>
+                    <h3 className="text-xl font-bold mb-3 text-primary group-hover:underline decoration-primary/40">
+                      {org.name}
+                    </h3>
+                    {org.description && (
+                      <p className="text-slate-500 leading-relaxed text-sm">
+                        {org.description}
+                      </p>
+                    )}
+                  </div>
+                </ScrollReveal>
+              ))}
             </div>
-          </ScrollReveal>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* CLB Robotics */}
-            <ScrollReveal
-              direction="left"
-              delay={0}
-              duration={600}
-              distance={30}
-              className="h-full"
-            >
-              <div className="group bg-white/90 backdrop-blur-sm p-6 md:p-8 rounded-2xl border border-[#ddd4ff] hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 h-full">
-                <div className="h-14 mb-6">
-                  <Image
-                    src="/images/robotics-iot-club-hcmus-logo-new-from-T8-2024-1080x340-01.png"
-                    alt="CLB Robotics IoT HCMUS"
-                    width={240}
-                    height={56}
-                    className="h-full w-auto object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-primary group-hover:underline decoration-primary/40">
-                  CLB Robotics – IoT
-                </h3>
-                <p className="text-slate-500 leading-relaxed text-sm">
-                  Là lực lượng nòng cốt đứng sau cuộc thi ROBOCUS, tập hợp những
-                  sinh viên đam mê công nghệ, sáng tạo và nghiên cứu trong các
-                  lĩnh vực robot, lập trình và Internet vạn vật.
-                </p>
-              </div>
-            </ScrollReveal>
-
-            {/* ITEC */}
-            <ScrollReveal
-              direction="right"
-              delay={100}
-              duration={600}
-              distance={30}
-              className="h-full"
-            >
-              <div className="group bg-white/90 backdrop-blur-sm p-6 md:p-8 rounded-2xl border border-[#ddd4ff] hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 h-full">
-                <div className="h-14 mb-6 flex items-center">
-                  <Image
-                    src="/images/logo ITEC-color.png"
-                    alt="Trung Tâm Đào Tạo Quốc Tế ITEC"
-                    width={160}
-                    height={56}
-                    className="h-full w-auto object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-primary group-hover:underline decoration-primary/40">
-                  Trung Tâm Đào Tạo Quốc Tế ITEC
-                </h3>
-                <p className="text-slate-500 leading-relaxed text-sm">
-                  Đơn vị đồng hành hỗ trợ kỹ thuật và chuyên môn, tạo cầu nối
-                  giữa sinh viên và môi trường công nghệ toàn cầu qua các chương
-                  trình đào tạo và hợp tác quốc tế.
-                </p>
-              </div>
-            </ScrollReveal>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* ─── SPONSORS ────────────────────────────────────────────── */}
+      {sponsors.length > 0 && (
+        <section className="section-divider py-16 md:py-28 bg-white">
+          <div className="max-w-7xl mx-auto px-4 md:px-6">
+            <ScrollReveal direction="up" duration={600}>
+              <div className="text-center mb-14">
+                <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/8 px-4 py-1.5 rounded-full">
+                  Đồng Hành
+                </span>
+                <h2 className="text-3xl md:text-5xl font-bold mt-4">
+                  Nhà <span className="gradient-text">Tài Trợ</span>
+                </h2>
+              </div>
+            </ScrollReveal>
+
+            {/* Nhà Tài Trợ Chính */}
+            {mainSponsors.length > 0 && (
+              <ScrollReveal direction="up" delay={100} duration={600}>
+                <div className="mb-14">
+                  <h3 className="text-center text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">
+                    Nhà Tài Trợ Chính
+                  </h3>
+                  <div className="flex flex-col md:flex-row flex-wrap items-stretch justify-between gap-6 md:gap-8">
+                    {mainSponsors.map(sponsor => (
+                      <SponsorCard key={sponsor.id} sponsor={sponsor} />
+                    ))}
+                  </div>
+                </div>
+              </ScrollReveal>
+            )}
+
+            {/* Đồng Tài Trợ */}
+            {coSponsors.length > 0 && (
+              <ScrollReveal direction="up" delay={200} duration={600}>
+                <div>
+                  <h3 className="text-center text-sm font-bold uppercase tracking-widest text-slate-400 mb-6">
+                    Đồng Tài Trợ
+                  </h3>
+                  <div className="flex flex-col md:flex-row flex-wrap items-stretch justify-between gap-6 md:gap-8">
+                    {coSponsors.map(sponsor => (
+                      <SponsorCard key={sponsor.id} sponsor={sponsor} />
+                    ))}
+                  </div>
+                </div>
+              </ScrollReveal>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* ─── CONTACT ─────────────────────────────────────────────── */}
       <section
