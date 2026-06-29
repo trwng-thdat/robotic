@@ -1,8 +1,13 @@
-import { Injectable } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  Logger,
+} from '@nestjs/common';
 import { google } from 'googleapis';
 
 @Injectable()
 export class GoogleSheetService {
+  private readonly logger = new Logger(GoogleSheetService.name);
   private sheets;
 
   constructor() {
@@ -17,22 +22,35 @@ export class GoogleSheetService {
   }
 
   async appendData(email: string, phoneNumber: string) {
-    const spreadsheetId = process.env.spreadsheet_id;
+    try {
+      this.logger.log(`Appending row to Google Sheet for ${email}`);
+      const spreadsheetId = process.env.spreadsheet_id;
 
-    await this.sheets.spreadsheets.values.append({
-      spreadsheetId,
-      range: "'Trang tính1'!A:C",
-      valueInputOption: 'USER_ENTERED',
-      requestBody: {
-        values: [
-          [
-            email,
-            phoneNumber,
-            this.convertDateToVietnameseTimezone(new Date()),
+      await this.sheets.spreadsheets.values.append({
+        spreadsheetId,
+        range: "'Trang tính1'!A:C",
+        valueInputOption: 'USER_ENTERED',
+        requestBody: {
+          values: [
+            [
+              email,
+              phoneNumber,
+              this.convertDateToVietnameseTimezone(new Date()),
+            ],
           ],
-        ],
-      },
-    });
+        },
+      });
+
+      this.logger.log(`Appended row to Google Sheet for ${email}`);
+    } catch (error) {
+      this.logger.error(
+        `Failed to append to Google Sheet: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException(
+        'Failed to append data to Google Sheet',
+      );
+    }
   }
 
   // Helper function

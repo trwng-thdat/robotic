@@ -1,42 +1,97 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  HttpException,
+  Injectable,
+  InternalServerErrorException,
+  Logger,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
 import { CreateRegisterDto } from './dto/create-register.dto';
 import { UpdateRegisterDto } from './dto/update-register.dto';
 
 @Injectable()
 export class RegisterService {
+  private readonly logger = new Logger(RegisterService.name);
+
   constructor(private prisma: PrismaService) {}
 
-  create(createRegisterDto: CreateRegisterDto) {
-    const email = this.normalizeEmail(createRegisterDto.email);
-    const phone = this.normalizePhone(createRegisterDto.phone);
+  async create(createRegisterDto: CreateRegisterDto) {
+    try {
+      const email = this.normalizeEmail(createRegisterDto.email);
+      const phone = this.normalizePhone(createRegisterDto.phone);
 
-    return this.prisma.register_requests.create({
-      data: {
-        email,
-        phone,
-      },
-    });
-  }
+      this.logger.log(`Creating register request for ${email}`);
 
-  findAll() {
-    return this.prisma.register_requests.findMany({
-      orderBy: [{ is_resolve: 'asc' }, { created_at: 'desc' }],
-    });
-  }
+      const request = await this.prisma.register_requests.create({
+        data: {
+          email,
+          phone,
+        },
+      });
 
-  update(id: string, updateRegisterDto: UpdateRegisterDto) {
-    if (typeof updateRegisterDto.is_resolve !== 'boolean') {
-      throw new BadRequestException('is_resolve must be boolean');
+      this.logger.log(`Created register request ${request.id}`);
+      return request;
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      this.logger.error(
+        `Failed to create register request: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException(
+        'Failed to create register request',
+      );
     }
+  }
 
-    return this.prisma.register_requests.update({
-      where: { id },
-      data: {
-        is_resolve: updateRegisterDto.is_resolve,
-        updated_at: new Date(),
-      },
-    });
+  async findAll() {
+    try {
+      this.logger.log('Fetching all register requests');
+      return await this.prisma.register_requests.findMany({
+        orderBy: [{ is_resolve: 'asc' }, { created_at: 'desc' }],
+      });
+    } catch (error) {
+      this.logger.error(
+        `Failed to fetch register requests: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException(
+        'Failed to fetch register requests',
+      );
+    }
+  }
+
+  async update(id: string, updateRegisterDto: UpdateRegisterDto) {
+    try {
+      if (typeof updateRegisterDto.is_resolve !== 'boolean') {
+        throw new BadRequestException('is_resolve must be boolean');
+      }
+
+      this.logger.log(`Updating register request ${id}`);
+
+      const request = await this.prisma.register_requests.update({
+        where: { id },
+        data: {
+          is_resolve: updateRegisterDto.is_resolve,
+          updated_at: new Date(),
+        },
+      });
+
+      this.logger.log(`Updated register request ${id}`);
+      return request;
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      this.logger.error(
+        `Failed to update register request ${id}: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException(
+        'Failed to update register request',
+      );
+    }
   }
 
   private normalizeEmail(email: string) {

@@ -17,6 +17,8 @@ import { GoogleSheetService } from './google-sheet/google-sheet.service';
 import { GoogleSheetModule } from './google-sheet/google-sheet.module';
 import { AlbumModule } from './album/album.module';
 import { RegisterModule } from './register/register.module';
+import { OrganizersModule } from './organizers/organizers.module';
+import { SponsorsModule } from './sponsors/sponsors.module';
 
 @Module({
   imports: [
@@ -34,6 +36,8 @@ import { RegisterModule } from './register/register.module';
     NewsModule,
     RegisterModule,
     GoogleSheetModule,
+    OrganizersModule,
+    SponsorsModule,
   ],
   controllers: [AppController],
   providers: [AppService, PrismaService, GoogleSheetService],

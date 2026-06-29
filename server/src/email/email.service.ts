@@ -1,10 +1,16 @@
-import { Injectable } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  Logger,
+} from '@nestjs/common';
 import * as nodemailer from 'nodemailer';
 import { ConfigService } from '@nestjs/config';
 import { registerEmailDto, sendEmailDto } from './dto/email.dto';
 import { GoogleSheetService } from 'src/google-sheet/google-sheet.service';
 @Injectable()
 export class EmailService {
+  private readonly logger = new Logger(EmailService.name);
+
   constructor(
     private readonly configService: ConfigService,
     private readonly googleSheetService: GoogleSheetService,
@@ -173,6 +179,7 @@ export class EmailService {
     };
 
     try {
+      this.logger.log(`Sending request for ${form.registeringEmail}`);
       // await Promise.race([transporter.sendMail(options), this.timeout(5000)]);
 
       await Promise.race([
@@ -183,11 +190,11 @@ export class EmailService {
         this.timeout(5000),
       ]);
 
-      console.log('Email sent successfully');
+      this.logger.log(`Request sent successfully for ${form.registeringEmail}`);
       return { message: 'Request sent successfully' };
     } catch (error) {
-      console.log('Error sending email:', error);
-      throw new Error('Failed to send email');
+      this.logger.error(`Error sending email: ${error.message}`, error.stack);
+      throw new InternalServerErrorException('Failed to send email');
     }
   }
 }

@@ -62,3 +62,34 @@ model register_requests {
 
   @@index([email], map: "idx_register_requests_email")
 }
+
+enum sponsor_tier {
+  MAIN
+  CO
+}
+
+model organizers {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String
+  logo_url      String
+  description   String?
+  display_order Int      @default(0)
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([display_order], map: "idx_organizers_order")
+}
+
+model sponsors {
+  id            String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String
+  logo_url      String
+  description   String?
+  tier          sponsor_tier @default(CO)
+  website_url   String?
+  display_order Int          @default(0)
+  created_at    DateTime     @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime     @default(now()) @db.Timestamptz(6)
+
+  @@index([tier, display_order], map: "idx_sponsors_tier_order")
+}

@@ -1,6 +1,9 @@
 import {
   BadRequestException,
+  HttpException,
   Injectable,
+  InternalServerErrorException,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
@@ -11,113 +14,173 @@ import { UpdateTableDto } from './dto/update-table.dto';
 
 @Injectable()
 export class TablesService {
+  private readonly logger = new Logger(TablesService.name);
+
   constructor(
     private prisma: PrismaService,
     private uploadService: UploadService,
   ) {}
 
   async create(createTableDto: CreateTableDto, file?: Express.Multer.File) {
-    const htmlContent = createTableDto.html ?? '';
-    this.validateHtml(htmlContent);
-
-    const normalizedName = this.normalizeName(createTableDto.name);
-
-    // Check uniqueness before creating
-    await this.assertNameUnique(normalizedName);
-
-    const data: Prisma.tablesCreateInput = {
-      ...createTableDto,
-      html: htmlContent,
-      name: normalizedName,
-    };
-
-    if (file) {
-      data.pdf_url = await this.uploadService.uploadPdf(file);
-    }
-
     try {
-      return await this.prisma.tables.create({ data });
-    } catch (error) {
-      if (data.pdf_url) {
-        await this.uploadService.deleteFileByPublicUrl(data.pdf_url);
+      const htmlContent = createTableDto.html ?? '';
+      this.validateHtml(htmlContent);
+
+      const normalizedName = this.normalizeName(createTableDto.name);
+      this.logger.log(`Creating table "${normalizedName}"`);
+
+      // Check uniqueness before creating
+      await this.assertNameUnique(normalizedName);
+
+      const data: Prisma.tablesCreateInput = {
+        ...createTableDto,
+        html: htmlContent,
+        name: normalizedName,
+      };
+
+      if (file) {
+        data.pdf_url = await this.uploadService.uploadPdf(file);
       }
 
-      if (error instanceof Prisma.PrismaClientKnownRequestError) {
-        if (error.code === 'P2002') {
-          throw new BadRequestException(`Table ${normalizedName} already exists`);
+      try {
+        const table = await this.prisma.tables.create({ data });
+        this.logger.log(`Created table ${table.id}`);
+        return table;
+      } catch (error) {
+        if (data.pdf_url) {
+          await this.uploadService.deleteFileByPublicUrl(data.pdf_url);
         }
-      }
 
-      throw error;
+        if (error instanceof Prisma.PrismaClientKnownRequestError) {
+          if (error.code === 'P2002') {
+            throw new BadRequestException(
+              `Table ${normalizedName} already exists`,
+            );
+          }
+        }
+
+        throw error;
+      }
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      this.logger.error(`Failed to create table: ${error.message}`, error.stack);
+      throw new InternalServerErrorException('Failed to create table');
     }
   }
 
-  findAll() {
-    return this.prisma.tables.findMany({
-      orderBy: { name: 'asc' },
-    });
+  async findAll() {
+    try {
+      this.logger.log('Fetching all tables');
+      return await this.prisma.tables.findMany({
+        orderBy: { name: 'asc' },
+      });
+    } catch (error) {
+      this.logger.error(`Failed to fetch tables: ${error.message}`, error.stack);
+      throw new InternalServerErrorException('Failed to fetch tables');
+    }
   }
 
   async findOne(id: string) {
-    const table = await this.prisma.tables.findUnique({
-      where: { id },
-    });
+    try {
+      this.logger.log(`Fetching table ${id}`);
+      const table = await this.prisma.tables.findUnique({
+        where: { id },
+      });
 
-    if (!table) {
-      throw new NotFoundException('Table not found');
+      if (!table) {
+        throw new NotFoundException('Table not found');
+      }
+
+      return table;
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      this.logger.error(
+        `Failed to fetch table ${id}: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException('Failed to fetch table');
     }
-
-    return table;
   }
 
   async findByName(name: string) {
-    const normalizedName = this.normalizeName(name);
-    const table = await this.prisma.tables.findUnique({
-      where: { name: normalizedName },
-    });
+    try {
+      const normalizedName = this.normalizeName(name);
+      this.logger.log(`Fetching table by name "${normalizedName}"`);
+      const table = await this.prisma.tables.findUnique({
+        where: { name: normalizedName },
+      });
 
-    if (!table) {
-      throw new NotFoundException(`Table ${normalizedName} not found`);
+      if (!table) {
+        throw new NotFoundException(`Table ${normalizedName} not found`);
+      }
+
+      return table;
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      this.logger.error(
+        `Failed to fetch table by name "${name}": ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException('Failed to fetch table');
     }
-
-    return table;
   }
 
   async update(id: string, updateTableDto: UpdateTableDto) {
-    if (updateTableDto.html !== undefined) {
-      this.validateHtml(updateTableDto.html);
-    }
-
-    const data: Prisma.tablesUpdateInput = {};
-
-    if (updateTableDto.html !== undefined) {
-      data.html = updateTableDto.html;
-    }
-
-    if (updateTableDto.name) {
-      const normalizedName = this.normalizeName(updateTableDto.name);
-      // Check uniqueness, excluding the current record
-      await this.assertNameUnique(normalizedName, id);
-      data.name = normalizedName;
-    }
-
     try {
-      return await this.prisma.tables.update({
-        where: { id },
-        data,
-      });
-    } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError) {
-        if (error.code === 'P2002') {
-          throw new BadRequestException(`Table ${data.name} already exists`);
-        }
+      this.logger.log(`Updating table ${id}`);
 
-        if (error.code === 'P2025') {
-          throw new NotFoundException('Table not found');
-        }
+      if (updateTableDto.html !== undefined) {
+        this.validateHtml(updateTableDto.html);
       }
 
-      throw error;
+      const data: Prisma.tablesUpdateInput = {};
+
+      if (updateTableDto.html !== undefined) {
+        data.html = updateTableDto.html;
+      }
+
+      if (updateTableDto.name) {
+        const normalizedName = this.normalizeName(updateTableDto.name);
+        // Check uniqueness, excluding the current record
+        await this.assertNameUnique(normalizedName, id);
+        data.name = normalizedName;
+      }
+
+      try {
+        const table = await this.prisma.tables.update({
+          where: { id },
+          data,
+        });
+        this.logger.log(`Updated table ${id}`);
+        return table;
+      } catch (error) {
+        if (error instanceof Prisma.PrismaClientKnownRequestError) {
+          if (error.code === 'P2002') {
+            throw new BadRequestException(`Table ${data.name} already exists`);
+          }
+
+          if (error.code === 'P2025') {
+            throw new NotFoundException('Table not found');
+          }
+        }
+
+        throw error;
+      }
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      this.logger.error(
+        `Failed to update table ${id}: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException('Failed to update table');
     }
   }
 
@@ -126,70 +189,115 @@ export class TablesService {
     updateTableDto: UpdateTableDto,
     file: Express.Multer.File,
   ) {
-    const table = await this.findOne(id);
-
-    const htmlContent = updateTableDto.html ?? table.html;
-    this.validateHtml(htmlContent);
-
-    if (table.pdf_url) {
-      throw new BadRequestException('Remove the existing PDF before uploading a new one');
-    }
-
-    const pdfUrl = await this.uploadService.uploadPdf(file);
-    const data: Prisma.tablesUpdateInput = {
-      html: htmlContent,
-      pdf_url: pdfUrl,
-    };
-
-    if (updateTableDto.name) {
-      const normalizedName = this.normalizeName(updateTableDto.name);
-      // Check uniqueness, excluding the current record
-      await this.assertNameUnique(normalizedName, id);
-      data.name = normalizedName;
-    }
-
     try {
-      return await this.prisma.tables.update({
-        where: { id },
-        data,
-      });
-    } catch (error) {
-      await this.uploadService.deleteFileByPublicUrl(pdfUrl);
+      this.logger.log(`Uploading PDF for table ${id}`);
 
-      if (error instanceof Prisma.PrismaClientKnownRequestError) {
-        if (error.code === 'P2002') {
-          throw new BadRequestException(`Table ${data.name} already exists`);
-        }
+      const table = await this.findOne(id);
 
-        if (error.code === 'P2025') {
-          throw new NotFoundException('Table not found');
-        }
+      const htmlContent = updateTableDto.html ?? table.html;
+      this.validateHtml(htmlContent);
+
+      if (table.pdf_url) {
+        throw new BadRequestException(
+          'Remove the existing PDF before uploading a new one',
+        );
       }
 
-      throw error;
+      const pdfUrl = await this.uploadService.uploadPdf(file);
+      const data: Prisma.tablesUpdateInput = {
+        html: htmlContent,
+        pdf_url: pdfUrl,
+      };
+
+      if (updateTableDto.name) {
+        const normalizedName = this.normalizeName(updateTableDto.name);
+        // Check uniqueness, excluding the current record
+        await this.assertNameUnique(normalizedName, id);
+        data.name = normalizedName;
+      }
+
+      try {
+        const updated = await this.prisma.tables.update({
+          where: { id },
+          data,
+        });
+        this.logger.log(`Uploaded PDF for table ${id}`);
+        return updated;
+      } catch (error) {
+        await this.uploadService.deleteFileByPublicUrl(pdfUrl);
+
+        if (error instanceof Prisma.PrismaClientKnownRequestError) {
+          if (error.code === 'P2002') {
+            throw new BadRequestException(`Table ${data.name} already exists`);
+          }
+
+          if (error.code === 'P2025') {
+            throw new NotFoundException('Table not found');
+          }
+        }
+
+        throw error;
+      }
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      this.logger.error(
+        `Failed to upload PDF for table ${id}: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException('Failed to upload PDF');
     }
   }
 
   async removePdf(id: string) {
-    const table = await this.findOne(id);
+    try {
+      this.logger.log(`Removing PDF for table ${id}`);
 
-    await this.prisma.tables.update({
-      where: { id },
-      data: { pdf_url: null },
-    });
+      const table = await this.findOne(id);
 
-    await this.uploadService.deleteFileByPublicUrl(table.pdf_url);
+      await this.prisma.tables.update({
+        where: { id },
+        data: { pdf_url: null },
+      });
 
-    return {
-      ...table,
-      pdf_url: null,
-    };
+      await this.uploadService.deleteFileByPublicUrl(table.pdf_url);
+
+      this.logger.log(`Removed PDF for table ${id}`);
+      return {
+        ...table,
+        pdf_url: null,
+      };
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      this.logger.error(
+        `Failed to remove PDF for table ${id}: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException('Failed to remove PDF');
+    }
   }
 
-  remove(id: string) {
-    return this.prisma.tables.delete({
-      where: { id },
-    });
+  async remove(id: string) {
+    try {
+      this.logger.log(`Removing table ${id}`);
+      const table = await this.prisma.tables.delete({
+        where: { id },
+      });
+      this.logger.log(`Removed table ${id}`);
+      return table;
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      this.logger.error(
+        `Failed to remove table ${id}: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException('Failed to remove table');
+    }
   }
 
   /**
@@ -205,9 +313,7 @@ export class TablesService {
     });
 
     if (existing) {
-      throw new BadRequestException(
-        `Table ${name} already exists`,
-      );
+      throw new BadRequestException(`Table ${name} already exists`);
     }
   }
 
