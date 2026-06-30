@@ -1,5 +1,8 @@
 'use client';
 
+import Cropper from 'react-easy-crop';
+import getCroppedImg from '@/lib/cropImage';
+
 import { AdminSidebar } from '@/app/components/admin-sidebar';
 import {
   AlertDialog,
@@ -55,6 +58,13 @@ const SponsorsPage = () => {
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
 
+  // Crop states
+  const [cropModalOpen, setCropModalOpen] = useState(false);
+  const [tempImageSrc, setTempImageSrc] = useState<string | null>(null);
+  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState<any>(null);
+
   const getSponsors = async () => {
     const res = await fetch('/api/sponsors');
     const data = await res.json();
@@ -92,8 +102,40 @@ const SponsorsPage = () => {
       return;
     }
 
-    setLogoFile(file);
-    setLogoPreview(URL.createObjectURL(file));
+    const objectUrl = URL.createObjectURL(file);
+    setTempImageSrc(objectUrl);
+    setCropModalOpen(true);
+  };
+
+  const onCropComplete = (croppedArea: any, croppedAreaPixels: any) => {
+    setCroppedAreaPixels(croppedAreaPixels);
+  };
+
+  const handleCropConfirm = async () => {
+    if (!tempImageSrc || !croppedAreaPixels) return;
+
+    try {
+      const croppedBlob = await getCroppedImg(tempImageSrc, croppedAreaPixels);
+      if (croppedBlob) {
+        const file = new File([croppedBlob], 'cropped_logo.jpg', {
+          type: 'image/jpeg',
+        });
+        setLogoFile(file);
+        setLogoPreview(URL.createObjectURL(file));
+      }
+      setCropModalOpen(false);
+      setTempImageSrc(null);
+    } catch (e) {
+      toast.error('Có lỗi khi cắt ảnh');
+    }
+  };
+
+  const handleCropCancel = () => {
+    setCropModalOpen(false);
+    setTempImageSrc(null);
+    if (inputRef.current) {
+      inputRef.current.value = '';
+    }
   };
 
   const resetForm = () => {
@@ -490,6 +532,57 @@ const SponsorsPage = () => {
           </div>
         </div>
       </main>
+
+      {/* Crop Modal */}
+      {cropModalOpen && tempImageSrc && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="bg-background w-full max-w-2xl rounded-2xl overflow-hidden flex flex-col shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <div className="p-4 border-b flex justify-between items-center">
+              <h3 className="font-semibold text-lg">Cắt và điều chỉnh logo</h3>
+              <Button variant="ghost" size="icon" onClick={handleCropCancel}>
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+            
+            <div className="relative h-[400px] w-full bg-slate-100">
+              <Cropper
+                image={tempImageSrc}
+                crop={crop}
+                zoom={zoom}
+                aspect={undefined}
+                onCropChange={setCrop}
+                onCropComplete={onCropComplete}
+                onZoomChange={setZoom}
+              />
+            </div>
+            
+            <div className="p-4 border-t flex flex-col sm:flex-row items-center gap-4 justify-between bg-muted/10">
+              <div className="w-full sm:w-1/2 flex items-center gap-4">
+                <span className="text-sm font-medium shrink-0">Thu phóng:</span>
+                <input
+                  type="range"
+                  value={zoom}
+                  min={1}
+                  max={3}
+                  step={0.1}
+                  aria-labelledby="Zoom"
+                  onChange={(e) => setZoom(Number(e.target.value))}
+                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary"
+                />
+              </div>
+              
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <Button variant="outline" className="flex-1 sm:flex-none" onClick={handleCropCancel}>
+                  Hủy
+                </Button>
+                <Button className="flex-1 sm:flex-none" onClick={handleCropConfirm}>
+                  Xác nhận cắt
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
