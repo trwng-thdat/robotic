@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { ExternalLink } from 'lucide-react';
 
 const isHtmlEmpty = (html: string | null | undefined) => {
   if (!html) return true;
@@ -75,6 +76,22 @@ export default function TableADetail() {
             </div>
           )}
 
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="text-xl md:text-2xl font-bold">
+              Tài Liệu Thể Lệ PDF
+            </h3>
+            {!isLoading && (
+              <a
+                href={table?.pdf_url || '/tableA.pdf'}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Mở trong tab mới"
+                className="inline-flex items-center justify-center w-10 h-10 bg-primary/10 text-primary rounded-full hover:bg-primary hover:text-white transition-colors duration-200 shrink-0"
+              >
+                <ExternalLink size={20} />
+              </a>
+            )}
+          </div>
           <div className="w-full h-[80vh] rounded-2xl overflow-hidden border border-border bg-white shadow relative">
             {isLoading ? (
               <div className="absolute inset-0 flex items-center justify-center bg-slate-50">

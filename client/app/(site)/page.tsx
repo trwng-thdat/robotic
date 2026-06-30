@@ -126,25 +126,67 @@ async function getSponsors(): Promise<Sponsor[]> {
 /**
  * SponsorCard Component
  */
-function SponsorCard({ sponsor }: { sponsor: Sponsor }) {
-  return (
-    <div className="group flex-1 basis-full md:basis-0 min-w-0 md:min-w-60 bg-white/90 backdrop-blur-sm p-6 md:p-8 rounded-2xl border border-[#ddd4ff] hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 hover:border-primary/30 transition-all duration-300">
-      <div className="h-16 mb-6 flex items-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={sponsor.logo_url}
-          alt={sponsor.name}
-          className="h-full w-auto object-contain"
-        />
+function SponsorCard({ sponsor, isMain = false }: { sponsor: Sponsor; isMain?: boolean }) {
+  const content = (
+    <>
+      {/* Decorative gradient background on hover */}
+      <div 
+        className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+          isMain ? 'bg-gradient-to-br from-primary/5 to-purple-50/30' : 'bg-gradient-to-br from-slate-100 to-slate-200/50'
+        }`} 
+      />
+
+      <div className="relative z-10 flex flex-col h-full">
+        {/* Logo container */}
+        <div className={`${isMain ? 'h-40 md:h-56 mb-8 w-full' : 'h-20 md:h-24 mb-6'} flex items-center justify-center`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={sponsor.logo_url}
+            alt={sponsor.name}
+            className={`h-full w-full object-contain transition-transform duration-500 ease-out ${
+              isMain ? 'group-hover:scale-110 drop-shadow-sm' : 'group-hover:scale-105'
+            }`}
+          />
+        </div>
+        <div className="text-center flex flex-col items-center flex-1">
+          {/* Name */}
+          <h4 
+            className={`font-bold mb-3 transition-colors ${
+              isMain 
+                ? 'text-base md:text-lg text-primary' 
+                : 'text-sm md:text-base text-slate-600 group-hover:text-slate-800'
+            }`}
+          >
+            {sponsor.name}
+          </h4>
+          {/* Description */}
+          {sponsor.description && (
+            <p className="leading-relaxed text-sm text-justify w-full text-slate-600">
+              {sponsor.description}
+            </p>
+          )}
+        </div>
       </div>
-      <h4 className="text-lg md:text-xl font-bold mb-3 text-primary group-hover:underline decoration-primary/40">
-        {sponsor.name}
-      </h4>
-      {sponsor.description && (
-        <p className="text-slate-500 leading-relaxed text-sm">
-          {sponsor.description}
-        </p>
-      )}
+    </>
+  );
+
+  const containerClass = `group block relative flex-1 basis-full md:basis-0 min-w-0 bg-white/90 backdrop-blur-sm rounded-2xl transition-all duration-500 overflow-hidden ${
+    isMain 
+      ? 'md:min-w-80 p-6 md:p-8 border-2 border-primary/20 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/15 hover:-translate-y-2' 
+      : 'md:min-w-60 p-6 md:p-8 border-2 border-slate-200 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-500/15 hover:-translate-y-1'
+  }`;
+
+  if (sponsor.website_url) {
+    return (
+      <a href={sponsor.website_url} target="_blank" rel="noopener noreferrer" className={containerClass}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <div className={containerClass}>
+      {content}
     </div>
   );
 }
@@ -789,7 +831,7 @@ export default async function Home() {
                   </h3>
                   <div className="flex flex-col md:flex-row flex-wrap items-stretch justify-between gap-6 md:gap-8">
                     {mainSponsors.map(sponsor => (
-                      <SponsorCard key={sponsor.id} sponsor={sponsor} />
+                      <SponsorCard key={sponsor.id} sponsor={sponsor} isMain={true} />
                     ))}
                   </div>
                 </div>
